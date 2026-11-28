@@ -8,54 +8,65 @@ Luo uusi viite
 
 <script>
 
-  authorRow = [
+  const authorRow = [
     `<label for="author">Tekijä:</label>`,
     `<input class="input" id="author" type="text" name="author" placeholder="Pakollinen kenttä" required />`
   ]
 
-  titleRow = [
+  const titleRow = [
     `<label for="title">Otsikko:</label>`,
     `<input class="input" id="title" type="text" name="title" placeholder="Pakollinen kenttä" required />`
   ]
 
-  journalRow = [
+  const journalRow = [
     `<label for="journal">Lehti:</label>`,
     `<input class="input" id="journal" type="text" name="journal" placeholder="Pakollinen kenttä" required />`
   ]
 
-  yearRow = [
+  const yearRow = [
     `<label for="year">Julkaisuvuosi:</label>`,
     `<input class="input" id="year" type="number" min="0" max="2099" step="1" value="2026" name="year"  placeholder="Pakollinen kenttä" required />`
   ]
 
-  volumeRow = [
+  const volumeRow = [
     `<label for="volume">Vuosikerta:</label>`,
     `<input class="input" id="volume" type="text" name="volume" />`
   ]
 
-  numberRow = [
+  const numberRow = [
     `<label for="number">Numero:</label>`,
     `<input class="input" id="number" type="text" name="number" />`
   ]
 
-  pagesRow = [
+  const pagesRow = [
     `<label for="pages">Sivut:</label>`,
     `<input class="input" id="pages" type="text" name="pages" />`
   ]
 
-  monthRow = [
+  const monthRow = [
     `<label for="month">Julkaisukuukausi:</label>`,
     `<input class="input" id="month" type="number" min="1" max="12" step="1" name="month" />`
   ]
 
-  noteRow = [
+  const noteRow = [
     `<label for="note">Muistiinpano:</label>`,
     `<input class="input" id="note" type="text" name="note" />`
   ]
 
-  annoteRow = [
+  const annoteRow = [
     `<label for="annote">Kuvaus:</label>`,
     `<input class="input" id="annote" type="text" name="annote" />`
+  ]
+
+  const editorRow = [
+    `<label for="editor">Editoija:</label>`,
+    `<input class="input" id="editor" type="text" name="editor" placeholder="Pakollinen kenttä" required />`
+  ]
+
+  const publisherRow = [
+    `<label for="publisher">Julkaisija:</label>`,
+    `<input class="input" id="publisher" type="text" name="publisher" placeholder="Pakollinen kenttä" required />`
+
   ]
 
   const form = {
@@ -70,20 +81,29 @@ Luo uusi viite
       monthRow,
       noteRow,
       annoteRow
-    ]
+    ],
+    "book": [
+      authorRow,
+      editorRow,
+      titleRow,
+      publisherRow,
+      yearRow,
+      volumeRow,
+      numberRow,
+      pagesRow,
+      monthRow,
+      noteRow
+    ],
   }
 
-
-
-  function getChosenValue() {
-    let entryType = document.getElementById("entry_type").value
-    return entryType
+  function getEntryType() {
+    return document.getElementById("entry_type").value
   }
 
   function dropRows(table) {
-    for (let i = 0; i < table.rows.length - 1; ++i) {
-      console.log("deleting row")
+    while (table.rows.length > 1) {
       table.deleteRow(-1)
+      console.log("deleting row")
     }
   }
 
@@ -111,7 +131,7 @@ Luo uusi viite
 
   function updateForm() {
     let table = document.getElementById("form-table")
-    let entryType = getChosenValue()
+    let entryType = getEntryType()
     dropRows(table)
     buildForm(entryType, table)
   }
