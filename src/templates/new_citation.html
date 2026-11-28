@@ -6,15 +6,127 @@ Luo uusi viite
 
 {% block body %}
 
+<script>
+
+  authorRow = [
+    `<label for="author">Tekijä:</label>`,
+    `<input class="input" id="author" type="text" name="author" placeholder="Pakollinen kenttä" required />`
+  ]
+
+  titleRow = [
+    `<label for="title">Otsikko:</label>`,
+    `<input class="input" id="title" type="text" name="title" placeholder="Pakollinen kenttä" required />`
+  ]
+
+  journalRow = [
+    `<label for="journal">Lehti:</label>`,
+    `<input class="input" id="journal" type="text" name="journal" placeholder="Pakollinen kenttä" required />`
+  ]
+
+  yearRow = [
+    `<label for="year">Julkaisuvuosi:</label>`,
+    `<input class="input" id="year" type="number" min="0" max="2099" step="1" value="2026" name="year"  placeholder="Pakollinen kenttä" required />`
+  ]
+
+  volumeRow = [
+    `<label for="volume">Vuosikerta:</label>`,
+    `<input class="input" id="volume" type="text" name="volume" />`
+  ]
+
+  numberRow = [
+    `<label for="number">Numero:</label>`,
+    `<input class="input" id="number" type="text" name="number" />`
+  ]
+
+  pagesRow = [
+    `<label for="pages">Sivut:</label>`,
+    `<input class="input" id="pages" type="text" name="pages" />`
+  ]
+
+  monthRow = [
+    `<label for="month">Julkaisukuukausi:</label>`,
+    `<input class="input" id="month" type="number" min="1" max="12" step="1" name="month" />`
+  ]
+
+  noteRow = [
+    `<label for="note">Muistiinpano:</label>`,
+    `<input class="input" id="note" type="text" name="note" />`
+  ]
+
+  annoteRow = [
+    `<label for="annote">Kuvaus:</label>`,
+    `<input class="input" id="annote" type="text" name="annote" />`
+  ]
+
+  const form = {
+    "article": [
+      authorRow,
+      titleRow,
+      journalRow,
+      yearRow,
+      volumeRow,
+      numberRow,
+      pagesRow,
+      monthRow,
+      noteRow,
+      annoteRow
+    ]
+  }
+
+
+
+  function getChosenValue() {
+    let entryType = document.getElementById("entry_type").value
+    return entryType
+  }
+
+  function dropRows(table) {
+    for (let i = 0; i < table.rows.length - 1; ++i) {
+      console.log("deleting row")
+      table.deleteRow(-1)
+    }
+  }
+
+  function addRow(row, table) {
+    let label = row[0]
+    let input = row[1]
+
+    var row = table.insertRow(-1);
+    let labelCell = row.insertCell(0);
+    let inputCell = row.insertCell(1);
+
+    labelCell.innerHTML = label
+    labelCell.className = "label"
+
+    inputCell.innerHTML = input
+    inputCell.className = "control"
+  }
+
+  function buildForm(entryType, table) {
+    let rows = form[entryType]
+    for (let i = 0; i < rows.length; ++i) {
+      addRow(rows[i], table)
+    }
+  }
+
+  function updateForm() {
+    let table = document.getElementById("form-table")
+    let entryType = getChosenValue()
+    dropRows(table)
+    buildForm(entryType, table)
+  }
+
+</script>
+
 <h2>Luo uusi viite</h2>
 
 <form action="/choose_citation_type" method="post">
-  <table class="form-table">
+  <table class="form-table" id="form-table">
 
     <tr>
       <td class="label"><label for="entry_type">Viitemerkintätyyppi:</label></td>
       <td class="control">
-        <select class="select" id="entry_type" name="entry_type">
+        <select class="select" id="entry_type" name="entry_type" onchange="updateForm()">
           {% for entry_type in entry_types %}
             <option value="{{ entry_type }}">
             {{ entry_type }}
@@ -29,5 +141,9 @@ Luo uusi viite
   <button id="submit" type="submit">Täytä lomake</button>
 
 </form>
+
+<script>
+  updateForm()
+</script>
 
 {% endblock %}
