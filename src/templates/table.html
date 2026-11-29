@@ -1,0 +1,40 @@
+<script src="/static/table.js"></script>
+
+<form method="post" onsubmit="return promptPooki();">
+
+  <table class="citation-table">
+
+    <tr>
+      <th>Otsikko</th>
+      <th>Viitemerkintätyyppi</th>
+      <th>Tekijä</th>
+      <th>Vuosi</th>
+      <th>Kuukausi</th>
+      <th>Vuosikerta</th>
+      <th>Numero</th>
+      <th>Sivut</th>
+      <th>Valitse</th>
+    </tr>
+
+    {% for citation in citations %}
+    <tr>
+      <td>{{ citation.title }}</td>
+      <td>{{ citation.entry_type }}</td>
+      <td>{{ citation.author }}</td>
+      <td>{{ citation.year or "" }}</td>
+      <td>{{ citation.month or "" }}</td>
+      <td>{{ citation.volume or "" }}</td>
+      <td>{{ citation.number or "" }}</td>
+      <td>{{ citation.pages or "" }}</td>
+      <td>
+        <input class="checkbox" type="checkbox" name="{{ citation.id }}" id="choose-button" onclick="updateButtons()">
+      </td>
+    </tr>
+    {% endfor %}
+
+  </table>
+
+  <button class="button" formaction="/delete_citations" id="delete-button" type="submit">Poista</button>
+  <button class="button" formaction="/export_citations" id="export-button" type="submit">Ulosta</button>
+
+</form>

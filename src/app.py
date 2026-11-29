@@ -53,13 +53,11 @@ def citation_export():
 
 @app.route("/search")
 def search():
-    query = request.args.get("query")
+    query = request.args.get("query", None)
+    citations = []
     if query:
-        results = find_citation(query)
-    else:
-        query = ""
-        results = []
-    return render_template("search.html", query=query, results=results)
+        citations = find_citation(query)
+    return render_template("search.html", query=query, citations=citations)
 
 # testausta varten oleva reitti
 if test_env:

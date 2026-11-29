@@ -1,5 +1,10 @@
-{% extends "layout.html" %} {% block title %} Viitteidenhallintajärjestelmä {% endblock %} {% block
-body %}
+{% extends "layout.html" %}
+
+{% block title %}
+Viitteidenhallintajärjestelmä
+{% endblock %}
+
+{% block body %}
 
 <h2>Haku</h2>
 
@@ -8,14 +13,20 @@ body %}
   <input type="text" name="query">
 </form>
 
-{% if query %}
+{% if citations %}
 
 <h3>Hakutulokset</h3>
 
-{% for citation in results %}
+{% include "table.html" %}
 
-<p>{{ citation.author }}: {{ citation.title }}</p>
+{% elif query %}
 
-{% endfor %}
+<p>Ei osumia hakusanalle "{{ query }}".</p>
+
 {% endif %}
+
+<script>
+  updateButtons();
+</script>
+
 {% endblock %}
