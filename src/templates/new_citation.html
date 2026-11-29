@@ -66,7 +66,26 @@ Luo uusi viite
   const publisherRow = [
     `<label for="publisher">Julkaisija:</label>`,
     `<input class="input" id="publisher" type="text" name="publisher" placeholder="Pakollinen kenttä" required />`
+  ]
 
+  const booktitleRow = [
+    `<label for="booktitle">Konferenssijulkaisu:</label>`,
+    `<input class="input" id="booktitle" type="text" name="booktitle" placeholder="Pakollinen kenttä" required />`
+  ]
+
+  const seriesRow = [
+    `<label for="series">Sarja:</label>`,
+    `<input class="input" id="series" type="text" name="series" />`
+  ]
+
+  const addressRow = [
+    `<label for="address">Osoite:</label>`,
+    `<input class="input" id="address" type="text" name="address" />`
+  ]
+
+  const organizationRow = [
+    `<label for="organization">Organisaatio:</label>`,
+    `<input class="input" id="organization" type="text" name="organization" />`
   ]
 
   const form = {
@@ -94,6 +113,23 @@ Luo uusi viite
       monthRow,
       noteRow
     ],
+    "inproceedings": [
+      authorRow,
+      titleRow,
+      booktitleRow,
+      yearRow,
+      editorRow,
+      volumeRow,
+      numberRow,
+      seriesRow,
+      pagesRow,
+      monthRow,
+      addressRow,
+      organizationRow,
+      publisherRow,
+      noteRow,
+      annoteRow
+    ]
   }
 
   function getEntryType() {
@@ -103,7 +139,6 @@ Luo uusi viite
   function dropRows(table) {
     while (table.rows.length > 1) {
       table.deleteRow(-1)
-      console.log("deleting row")
     }
   }
 
