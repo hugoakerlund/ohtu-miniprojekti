@@ -17,11 +17,6 @@ def new_citation():
     entry_types = get_entry_types()
     return render_template("new_citation.html", entry_types=entry_types)
 
-@app.route("/choose_citation_type", methods=["POST"])
-def choose_citation_type():
-    citation_type = request.form["entry_type"]
-    return render_template(f"new_{citation_type}.html")
-
 @app.route("/create_citation", methods=["POST"])
 def citation_creation():
     form = get_citation_form(request)
@@ -32,7 +27,7 @@ def citation_creation():
         return redirect("/")
     except UserInputError as error:
         flash(str(error), "error")
-        return render_template(f"/new_{form['entry_type']}.html")
+        return redirect("/new_citation")
 
 @app.route("/delete_citations", methods=["POST"])
 def citation_deletion():
