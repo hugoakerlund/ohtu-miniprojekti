@@ -7,5 +7,8 @@ def get_citation_form(request):
               "editor", "series", "address", "organization", "publisher", "booktitle"]
     form = {}
     for field in fields:
-        form[field] = request.form.get(field, "").strip() or None
+        value = request.form.get(field, None)
+        if value:
+            value = value.strip()
+        form[field] = value
     return form

@@ -29,6 +29,7 @@ Creating an article fails with incorrect fields
     Set Title  test title
     Set Author  test author
     Set Journal  test journal
+    Set Year  1900
     Set Pages  12-0
     Click  button >> text=Luo viite
     Creation Should Fail With Message  Virheelliset sivunumerot.

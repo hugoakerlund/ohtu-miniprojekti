@@ -39,6 +39,22 @@ When a citation exists exporting it to BibTex succeeds
     ${download}=  Wait For  ${download_promise}
     File Should Exist  ${download}[saveAs]
 
+When creating a citation fails form input values stay unchanged
+    Go To  ${NEW_CITATION_URL}
+    Create Citation Page Should Be Open
+    Select Options By  id=entry-type  label  article
+    Set Title  test title
+    Set Author  test author
+    Set Journal  test journal
+    Set Year  1900
+    Set Pages  abc
+    Click  button >> text=Luo viite
+    Creation Should Fail With Message  Virheelliset sivunumerot.
+    Get Text  id=author  *=  test author
+    Get Text  id=journal  *=  test journal
+    Get Text  id=year  *=  1900
+    Get Text  id=pages  *=  abc
+
 *** Keywords ***
 Create New Citation
     Go To  ${NEW_CITATION_URL}

@@ -10,82 +10,82 @@ Luo uusi viite
 
   const authorRow = [
     `<label for="author">Tekijä:</label>`,
-    `<input class="input" id="author" type="text" name="author" />`
+    `<input class="input" id="author" type="text" name="author" value="{{ filled.author }}" />`
   ]
 
   const titleRow = [
     `<label for="title">Otsikko:</label>`,
-    `<input class="input" id="title" type="text" name="title" />`
+    `<input class="input" id="title" type="text" name="title" value="{{ filled.title }}" />`
   ]
 
   const journalRow = [
     `<label for="journal">Lehti:</label>`,
-    `<input class="input" id="journal" type="text" name="journal" />`
+    `<input class="input" id="journal" type="text" name="journal" value="{{ filled.journal }}" />`
   ]
 
   const yearRow = [
     `<label for="year">Julkaisuvuosi:</label>`,
-    `<input class="input" id="year" type="number" min="0" max="2099" step="1" value="2026" name="year" />`
+    `<input class="input" id="year" type="number" min="0" max="2099" step="1" name="year" value="{{ filled.year }}" />`
   ]
 
   const volumeRow = [
     `<label for="volume">Vuosikerta:</label>`,
-    `<input class="input" id="volume" type="text" name="volume" />`
+    `<input class="input" id="volume" type="text" name="volume" value="{{ filled.volume }}" />`
   ]
 
   const numberRow = [
     `<label for="number">Numero:</label>`,
-    `<input class="input" id="number" type="text" name="number" />`
+    `<input class="input" id="number" type="text" name="number" value="{{ filled.number }}" />`
   ]
 
   const pagesRow = [
     `<label for="pages">Sivut:</label>`,
-    `<input class="input" id="pages" type="text" name="pages" />`
+    `<input class="input" id="pages" type="text" name="pages" value="{{ filled.pages }}" />`
   ]
 
   const monthRow = [
     `<label for="month">Julkaisukuukausi:</label>`,
-    `<input class="input" id="month" type="number" min="1" max="12" step="1" name="month" />`
+    `<input class="input" id="month" type="number" min="1" max="12" step="1" name="month" value="{{ filled.month }} "/>`
   ]
 
   const noteRow = [
     `<label for="note">Muistiinpano:</label>`,
-    `<input class="input" id="note" type="text" name="note" />`
+    `<input class="input" id="note" type="text" name="note" value="{{ filled.note }}" />`
   ]
 
   const annoteRow = [
     `<label for="annote">Kuvaus:</label>`,
-    `<input class="input" id="annote" type="text" name="annote" />`
+    `<input class="input" id="annote" type="text" name="annote" value="{{ filled.annote }}" />`
   ]
 
   const editorRow = [
     `<label for="editor">Editoija:</label>`,
-    `<input class="input" id="editor" type="text" name="editor" />`
+    `<input class="input" id="editor" type="text" name="editor" value="{{ filled.editor }}" />`
   ]
 
   const publisherRow = [
     `<label for="publisher">Julkaisija:</label>`,
-    `<input class="input" id="publisher" type="text" name="publisher" />`
+    `<input class="input" id="publisher" type="text" name="publisher" value="{{ filled.publisher }}" />`
   ]
 
   const booktitleRow = [
     `<label for="booktitle">Konferenssijulkaisu:</label>`,
-    `<input class="input" id="booktitle" type="text" name="booktitle" />`
+    `<input class="input" id="booktitle" type="text" name="booktitle" value="{{ filled.booktitle }}" />`
   ]
 
   const seriesRow = [
     `<label for="series">Sarja:</label>`,
-    `<input class="input" id="series" type="text" name="series" />`
+    `<input class="input" id="series" type="text" name="series" value="{{ filled.series }}" />`
   ]
 
   const addressRow = [
     `<label for="address">Osoite:</label>`,
-    `<input class="input" id="address" type="text" name="address" />`
+    `<input class="input" id="address" type="text" name="address" value="{{ filled.address }}" />`
   ]
 
   const organizationRow = [
     `<label for="organization">Organisaatio:</label>`,
-    `<input class="input" id="organization" type="text" name="organization" />`
+    `<input class="input" id="organization" type="text" name="organization" value="{{ filled.organization }}" />`
   ]
 
   const form = {
