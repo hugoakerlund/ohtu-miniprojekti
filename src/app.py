@@ -13,9 +13,9 @@ def index():
     return render_template("index.html", citations=citations)
 
 @app.route("/new_citation")
-def new_citation():
+def new_citation(filled=None):
     entry_types = get_entry_types()
-    return render_template("new_citation.html", entry_types=entry_types)
+    return render_template("new_citation.html", entry_types=entry_types, filled=filled)
 
 @app.route("/create_citation", methods=["POST"])
 def citation_creation():
@@ -27,7 +27,8 @@ def citation_creation():
         return redirect("/")
     except UserInputError as error:
         flash(str(error), "error")
-        return redirect("/new_citation")
+        entry_types = get_entry_types()
+        return render_template("new_citation.html", entry_types=entry_types, filled=form)
 
 @app.route("/delete_citations", methods=["POST"])
 def citation_deletion():

@@ -20,6 +20,7 @@ An article cannot be created without required fields
     Set Pages  12-100
     Click  button >> text=Luo viite
     Create Citation Page Should Be Open
+    Get Text  body  *=  article
 
 Creating an article fails with incorrect fields
     Go To  ${NEW_CITATION_URL}
@@ -31,6 +32,7 @@ Creating an article fails with incorrect fields
     Set Pages  12-0
     Click  button >> text=Luo viite
     Creation Should Fail With Message  Virheelliset sivunumerot.
+    Get Text  body  *=  article
 
 
 *** Keywords ***

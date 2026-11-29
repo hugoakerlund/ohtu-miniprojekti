@@ -216,11 +216,11 @@ Luo uusi viite
       <td class="label"><label for="entry-type">Viitemerkintätyyppi:</label></td>
       <td class="control">
         <select class="select" id="entry-type" name="entry-type" onchange="updateForm()">
+          {% set current = filled.entry_type %}
           {% for entry_type in entry_types %}
-            <option value="{{ entry_type }}">
+          <option value="{{ entry_type }}" {% if entry_type == current %} selected {% endif %}>
             {{ entry_type }}
-            </option>
-          {% endfor %}
+            {% endfor %}
         </select>
       </td>
     </tr>

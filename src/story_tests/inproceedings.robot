@@ -14,6 +14,7 @@ Inproceedings cannot be created without required fields
     Set Pages  12-100
     Click  button >> text=Luo viite
     Create Citation Page Should Be Open
+    Get Text  body  *=  inproceedings
 
 Creating inproceedings fails with incorrect fields
     Go To  ${NEW_CITATION_URL}
@@ -26,6 +27,7 @@ Creating inproceedings fails with incorrect fields
     Set Pages  12-0
     Click  button >> text=Luo viite
     Creation Should Fail With Message  Virheelliset sivunumerot.
+    Get Text  body  *=  inproceedings
 
 
 Creating an inproceedings with correct fields succeeds

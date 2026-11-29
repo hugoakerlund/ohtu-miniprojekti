@@ -19,6 +19,7 @@ A book cannot be created without required fields
     Set Pages  12-100
     Click  button >> text=Luo viite
     Create Citation Page Should Be Open
+    Get Text  body  *=  book
 
 Creating a book fails with incorrect fields
     Go To  ${NEW_CITATION_URL}
@@ -32,6 +33,7 @@ Creating a book fails with incorrect fields
     Set Volume  abc
     Click  button >> text=Luo viite
     Creation Should Fail With Message  Vuosikerran on oltava numeerinen.
+    Get Text  body  *=  book
 
 
 *** Keywords ***
