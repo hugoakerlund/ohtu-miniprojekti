@@ -15,9 +15,10 @@ At start there are no citations
 User can choose a citation type
     Go To  ${NEW_CITATION_URL}
     Create Citation Page Should Be Open
-    Select Options By  id=entry_type  label  article
-    Click  button >> text=Täytä Lomake
-    Get Text  body  *=  Luo uusi artikkeli
+    Select Options By  id=entry-type  label  article
+    Get Text  body  *=  Lehti:
+    Select Options By  id=entry-type  label  inproceedings
+    Get Text  body  *=  Konferenssijulkaisu:
 
 When a citation exists deleting a citation succeeds
     Handle Future Dialogs  action=accept
@@ -42,10 +43,9 @@ When a citation exists exporting it to BibTex succeeds
 Create New Citation
     Go To  ${NEW_CITATION_URL}
     Create Citation Page Should Be Open
-    Select Options By  id=entry_type  label  article
-    Click  button >> text=Täytä Lomake
+    Select Options By  id=entry-type  label  article
     Set Title  test title
     Set Author  test author
     Set Journal  test journal
     Set Year  1900
-    Click  button >> text=Luo
+    Click  button >> text=Luo viite

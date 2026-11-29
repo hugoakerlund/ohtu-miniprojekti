@@ -14,26 +14,22 @@ Creating an article with correct fields succeeds
 An article cannot be created without required fields
     Go To  ${NEW_CITATION_URL}
     Create Citation Page Should Be Open
-    Select Options By  id=entry_type  label  article
-    Click  button >> text=Täytä Lomake
-    Create Article Page Should Be Open
+    Select Options By  id=entry-type  label  article
     Set Title  test title
     Set Journal  test journal
     Set Pages  12-100
-    Click  button >> text=Luo
-    Create Article Page Should Be Open
+    Click  button >> text=Luo viite
+    Create Citation Page Should Be Open
 
 Creating an article fails with incorrect fields
     Go To  ${NEW_CITATION_URL}
     Create Citation Page Should Be Open
-    Select Options By  id=entry_type  label  article
-    Click  button >> text=Täytä Lomake
-    Create Article Page Should Be Open
+    Select Options By  id=entry-type  label  article
     Set Title  test title
     Set Author  test author
     Set Journal  test journal
     Set Pages  12-0
-    Click  button >> text=Luo
+    Click  button >> text=Luo viite
     Creation Should Fail With Message  Virheelliset sivunumerot.
 
 
@@ -41,14 +37,9 @@ Creating an article fails with incorrect fields
 Create Article
     Go To  ${NEW_CITATION_URL}
     Create Citation Page Should Be Open
-    Select Options By  id=entry_type  label  article
-    Click  button >> text=Täytä Lomake
-    Create Article Page Should Be Open
+    Select Options By  id=entry-type  label  article
     Set Title  test title
     Set Author  test author
     Set Journal  test journal
     Set Year  1900
-    Click  button >> text=Luo
-
-Create Article Page Should Be Open
-    Get Title  ==  Luo uusi artikkeli
+    Click  button >> text=Luo viite
