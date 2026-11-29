@@ -133,7 +133,7 @@ Luo uusi viite
   }
 
   function getEntryType() {
-    return document.getElementById("entry_type").value
+    return document.getElementById("entry-type").value
   }
 
   function dropRows(table) {
@@ -164,11 +164,17 @@ Luo uusi viite
     }
   }
 
+  function setFormEntryType(entryType) {
+    let input = document.getElementById("form-entry-type")
+    input.value = entryType
+  }
+
   function updateForm() {
     let table = document.getElementById("form-table")
     let entryType = getEntryType()
     dropRows(table)
     buildForm(entryType, table)
+    setFormEntryType(entryType)
   }
 
 </script>
@@ -179,9 +185,9 @@ Luo uusi viite
   <table class="form-table" id="form-table">
 
     <tr>
-      <td class="label"><label for="entry_type">Viitemerkintätyyppi:</label></td>
+      <td class="label"><label for="entry-type">Viitemerkintätyyppi:</label></td>
       <td class="control">
-        <select class="select" id="entry_type" name="entry_type" onchange="updateForm()">
+        <select class="select" id="entry-type" name="entry-type" onchange="updateForm()">
           {% for entry_type in entry_types %}
             <option value="{{ entry_type }}">
             {{ entry_type }}
@@ -193,6 +199,7 @@ Luo uusi viite
 
   </table>
 
+  <input type="hidden" name="entry-type" id="form-entry-type" value="book" />
   <button id="submit" type="submit">Täytä lomake</button>
 
 </form>
