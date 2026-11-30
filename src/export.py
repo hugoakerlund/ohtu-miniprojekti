@@ -1,13 +1,8 @@
 import os
-from entities.citation import Citation
-from repositories.citation_repository import get_citation_by_id
-
 
 def export_citations(citations, path):
     bibtex_contents = []
-    for citation_id in citations:
-        form = get_citation_by_id(citation_id)
-        citation = Citation(form)
+    for citation in citations:
         bibtex = citation.generate_bibtex()
         bibtex_contents.append(bibtex)
 

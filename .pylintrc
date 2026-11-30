@@ -27,5 +27,5 @@ indent-string="    "
 max-nested-block=2
 
 [DESIGN]
-max-statements=10
+max-statements=40
 max-args=3

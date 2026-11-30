@@ -1,7 +1,7 @@
 from flask import redirect, render_template, request, jsonify, flash, send_file
 from db_helper import reset_db
 from repositories.citation_repository import get_citations, get_entry_types, \
-     create_citation, delete_citation, find_citation
+     create_citation, delete_citation, find_citation, get_citation_by_id
 from config import app, test_env, export_dir
 from util import UserInputError, get_citation_form
 from export import export_citations
@@ -32,19 +32,24 @@ def citation_creation():
 
 @app.route("/delete_citations", methods=["POST"])
 def citation_deletion():
-    citations = list(request.form)
-    if len(citations) > 0:
-        for citation in citations:
-            delete_citation(citation)
-        flash(f"Poistettu onnistuneesti {len(citations)} viitettä.", "success")
+    citation_ids = list(request.form)
+    if len(citation_ids) > 0:
+        for citation_id in citation_ids:
+            delete_citation(citation_id)
+        flash(f"Poistettu onnistuneesti {len(citation_ids)} viitettä.", "success")
     return redirect("/")
 
 @app.route("/export_citations", methods=["POST"])
 def citation_export():
-    citations = list(request.form)
+    citation_ids = list(request.form)
     file_name = "uloste.bib"
     path = export_dir + "/" + file_name
     try:
+        citations = []
+        for citation in citation_ids:
+            form = get_citation_by_id(citation)
+            citation = Citation(form)
+            citations.append(citation)
         export_citations(citations, path)
         return send_file(path, as_attachment=True)
     except UserInputError as error:
