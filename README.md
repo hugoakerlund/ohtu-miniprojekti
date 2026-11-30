@@ -6,6 +6,8 @@
 
 [CI-palvelu](https://github.com/hugoakerlund/ohtu-miniprojekti/actions)
 
+[Testikattavuusraportti](./htmlcov/index.html)
+
 ## Backlogit
 
 [Product backlog](https://github.com/users/hugoakerlund/projects/2/views/1)
