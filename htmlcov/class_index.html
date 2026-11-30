@@ -11,7 +11,7 @@
 <header>
     <div class="content">
         <h1>Coverage report:
-            <span class="pc_cov">93%</span>
+            <span class="pc_cov">80%</span>
         </h1>
         <aside id="help_panel_wrapper">
             <input id="help_panel_state" type="checkbox">
@@ -27,6 +27,8 @@
                         <kbd>s</kbd>
                         <kbd>m</kbd>
                         <kbd>x</kbd>
+                        <kbd>b</kbd>
+                        <kbd>p</kbd>
                         <kbd>c</kbd>
                         &nbsp; change column sorting
                     </p>
@@ -55,20 +57,35 @@
         </h2>
         <p class="text">
             <a class="nav" href="https://coverage.readthedocs.io/en/7.17.3">coverage.py v7.17.3</a>,
-            created at 2026-11-30 15:50 +0200
+            created at 2026-11-30 16:52 +0200
         </p>
     </div>
 </header>
 <main id="index">
     <table class="index" data-sortable>
         <thead>
+            <tr class="tablehead grouphead">
+                <th class="spacer">&nbsp;</th>
+                <th class="spacer">&nbsp;</th>
+                <th class="spacer">&nbsp;</th>
+                <th class="left" colspan="4">Statements</th>
+                <th class="spacer">&nbsp;</th>
+                <th class="left" colspan="3">Branches</th>
+                <th class="spacer">&nbsp;</th>
+                <th>Total</th>
+            </tr>
             <tr class="tablehead" title="Click to sort">
                 <th id="file" class="name" aria-sort="none" data-shortcut="f">File<span class="arrows"></span></th>
                 <th id="region" class="name" aria-sort="none" data-default-sort-order="ascending" data-shortcut="n">class<span class="arrows"></span></th>
                 <th class="spacer">&nbsp;</th>
+                <th id="statements_coverage" aria-sort="none" data-default-sort-order="descending">coverage<span class="arrows"></span></th>
                 <th id="statements" aria-sort="none" data-default-sort-order="descending" data-shortcut="s">statements<span class="arrows"></span></th>
                 <th id="missing" aria-sort="none" data-default-sort-order="descending" data-shortcut="m">missing<span class="arrows"></span></th>
                 <th id="excluded" aria-sort="none" data-default-sort-order="descending" data-shortcut="x">excluded<span class="arrows"></span></th>
+                <th class="spacer">&nbsp;</th>
+                <th id="branches_coverage" aria-sort="none" data-default-sort-order="descending">coverage<span class="arrows"></span></th>
+                <th id="branches" aria-sort="none" data-default-sort-order="descending" data-shortcut="b">branches<span class="arrows"></span></th>
+                <th id="partial" aria-sort="none" data-default-sort-order="descending" data-shortcut="p">partial<span class="arrows"></span></th>
                 <th class="spacer">&nbsp;</th>
                 <th id="coverage" aria-sort="none" data-shortcut="c">coverage<span class="arrows"></span></th>
             </tr>
@@ -78,18 +95,28 @@
                 <td class="name"><a href="z_5fff82e951f4e7e5_citation_py.html#t4">src<span class="sep">/</span>entities<span class="sep">/</span>citation.py</a></td>
                 <td class="name"><a href="z_5fff82e951f4e7e5_citation_py.html#t4"><data value='Citation'>Citation</data></a></td>
                 <td class="spacer">&nbsp;</td>
+                <td data-ratio="24 24">100%</td>
                 <td>24</td>
                 <td>0</td>
                 <td>0</td>
                 <td class="spacer">&nbsp;</td>
-                <td data-ratio="24 24">100%</td>
+                <td data-ratio="3 4">75%</td>
+                <td>4</td>
+                <td>1</td>
+                <td class="spacer">&nbsp;</td>
+                <td data-ratio="27 28">96%</td>
             </tr>
             <tr class="region">
                 <td class="name"><a href="z_5fff82e951f4e7e5_citation_py.html#t54">src<span class="sep">/</span>entities<span class="sep">/</span>citation.py</a></td>
                 <td class="name"><a href="z_5fff82e951f4e7e5_citation_py.html#t54"><data value='Article'>Article</data></a></td>
                 <td class="spacer">&nbsp;</td>
+                <td data-ratio="5 6">83%</td>
                 <td>6</td>
                 <td>1</td>
+                <td>0</td>
+                <td class="spacer">&nbsp;</td>
+                <td data-ratio="0 0">100%</td>
+                <td>0</td>
                 <td>0</td>
                 <td class="spacer">&nbsp;</td>
                 <td data-ratio="5 6">83%</td>
@@ -98,8 +125,13 @@
                 <td class="name"><a href="z_5fff82e951f4e7e5_citation_py.html#t67">src<span class="sep">/</span>entities<span class="sep">/</span>citation.py</a></td>
                 <td class="name"><a href="z_5fff82e951f4e7e5_citation_py.html#t67"><data value='Book'>Book</data></a></td>
                 <td class="spacer">&nbsp;</td>
+                <td data-ratio="4 6">67%</td>
                 <td>6</td>
                 <td>2</td>
+                <td>0</td>
+                <td class="spacer">&nbsp;</td>
+                <td data-ratio="0 0">100%</td>
+                <td>0</td>
                 <td>0</td>
                 <td class="spacer">&nbsp;</td>
                 <td data-ratio="4 6">67%</td>
@@ -108,8 +140,13 @@
                 <td class="name"><a href="z_5fff82e951f4e7e5_citation_py.html#t80">src<span class="sep">/</span>entities<span class="sep">/</span>citation.py</a></td>
                 <td class="name"><a href="z_5fff82e951f4e7e5_citation_py.html#t80"><data value='Inproceedings'>Inproceedings</data></a></td>
                 <td class="spacer">&nbsp;</td>
+                <td data-ratio="4 6">67%</td>
                 <td>6</td>
                 <td>2</td>
+                <td>0</td>
+                <td class="spacer">&nbsp;</td>
+                <td data-ratio="0 0">100%</td>
+                <td>0</td>
                 <td>0</td>
                 <td class="spacer">&nbsp;</td>
                 <td data-ratio="4 6">67%</td>
@@ -118,7 +155,12 @@
                 <td class="name"><a href="z_5fff82e951f4e7e5_citation_py.html">src<span class="sep">/</span>entities<span class="sep">/</span>citation.py</a></td>
                 <td class="name"><a href="z_5fff82e951f4e7e5_citation_py.html"><data value=''><span class='no-noun'>(no class)</span></data></a></td>
                 <td class="spacer">&nbsp;</td>
+                <td data-ratio="19 19">100%</td>
                 <td>19</td>
+                <td>0</td>
+                <td>0</td>
+                <td class="spacer">&nbsp;</td>
+                <td data-ratio="0 0">100%</td>
                 <td>0</td>
                 <td>0</td>
                 <td class="spacer">&nbsp;</td>
@@ -128,117 +170,57 @@
                 <td class="name"><a href="z_5fff82e951f4e7e5_citation_validator_py.html#t5">src<span class="sep">/</span>entities<span class="sep">/</span>citation_validator.py</a></td>
                 <td class="name"><a href="z_5fff82e951f4e7e5_citation_validator_py.html#t5"><data value='CitationValidator'>CitationValidator</data></a></td>
                 <td class="spacer">&nbsp;</td>
+                <td data-ratio="66 73">90%</td>
                 <td>73</td>
                 <td>7</td>
                 <td>0</td>
                 <td class="spacer">&nbsp;</td>
-                <td data-ratio="66 73">90%</td>
+                <td data-ratio="31 34">91%</td>
+                <td>34</td>
+                <td>3</td>
+                <td class="spacer">&nbsp;</td>
+                <td data-ratio="97 107">91%</td>
             </tr>
             <tr class="region">
                 <td class="name"><a href="z_5fff82e951f4e7e5_citation_validator_py.html">src<span class="sep">/</span>entities<span class="sep">/</span>citation_validator.py</a></td>
                 <td class="name"><a href="z_5fff82e951f4e7e5_citation_validator_py.html"><data value=''><span class='no-noun'>(no class)</span></data></a></td>
                 <td class="spacer">&nbsp;</td>
+                <td data-ratio="30 30">100%</td>
                 <td>30</td>
+                <td>0</td>
+                <td>0</td>
+                <td class="spacer">&nbsp;</td>
+                <td data-ratio="0 0">100%</td>
                 <td>0</td>
                 <td>0</td>
                 <td class="spacer">&nbsp;</td>
                 <td data-ratio="30 30">100%</td>
             </tr>
             <tr class="region">
-                <td class="name"><a href="z_08b4cb1648a15a99___init___py.html">src<span class="sep">/</span>tests<span class="sep">/</span>__init__.py</a></td>
-                <td class="name"><a href="z_08b4cb1648a15a99___init___py.html"><data value=''><span class='no-noun'>(no class)</span></data></a></td>
+                <td class="name"><a href="z_145eef247bfb46b6_export_py.html">src<span class="sep">/</span>export.py</a></td>
+                <td class="name"><a href="z_145eef247bfb46b6_export_py.html"><data value=''><span class='no-noun'>(no class)</span></data></a></td>
                 <td class="spacer">&nbsp;</td>
-                <td>0</td>
-                <td>0</td>
-                <td>0</td>
-                <td class="spacer">&nbsp;</td>
-                <td data-ratio="0 0">100%</td>
-            </tr>
-            <tr class="region">
-                <td class="name"><a href="z_08b4cb1648a15a99_generate_bibtex_test_py.html#t5">src<span class="sep">/</span>tests<span class="sep">/</span>generate_bibtex_test.py</a></td>
-                <td class="name"><a href="z_08b4cb1648a15a99_generate_bibtex_test_py.html#t5"><data value='TestBibtexGeneration'>TestBibtexGeneration</data></a></td>
-                <td class="spacer">&nbsp;</td>
-                <td>53</td>
-                <td>0</td>
+                <td data-ratio="0 18">0%</td>
+                <td>18</td>
+                <td>18</td>
                 <td>0</td>
                 <td class="spacer">&nbsp;</td>
-                <td data-ratio="53 53">100%</td>
-            </tr>
-            <tr class="region">
-                <td class="name"><a href="z_08b4cb1648a15a99_generate_bibtex_test_py.html">src<span class="sep">/</span>tests<span class="sep">/</span>generate_bibtex_test.py</a></td>
-                <td class="name"><a href="z_08b4cb1648a15a99_generate_bibtex_test_py.html"><data value=''><span class='no-noun'>(no class)</span></data></a></td>
-                <td class="spacer">&nbsp;</td>
-                <td>14</td>
-                <td>0</td>
-                <td>0</td>
-                <td class="spacer">&nbsp;</td>
-                <td data-ratio="14 14">100%</td>
-            </tr>
-            <tr class="region">
-                <td class="name"><a href="z_08b4cb1648a15a99_validate_article_test_py.html#t5">src<span class="sep">/</span>tests<span class="sep">/</span>validate_article_test.py</a></td>
-                <td class="name"><a href="z_08b4cb1648a15a99_validate_article_test_py.html#t5"><data value='TestArticleValidation'>TestArticleValidation</data></a></td>
-                <td class="spacer">&nbsp;</td>
-                <td>45</td>
-                <td>4</td>
-                <td>0</td>
-                <td class="spacer">&nbsp;</td>
-                <td data-ratio="41 45">91%</td>
-            </tr>
-            <tr class="region">
-                <td class="name"><a href="z_08b4cb1648a15a99_validate_article_test_py.html">src<span class="sep">/</span>tests<span class="sep">/</span>validate_article_test.py</a></td>
-                <td class="name"><a href="z_08b4cb1648a15a99_validate_article_test_py.html"><data value=''><span class='no-noun'>(no class)</span></data></a></td>
-                <td class="spacer">&nbsp;</td>
-                <td>14</td>
-                <td>0</td>
-                <td>0</td>
-                <td class="spacer">&nbsp;</td>
-                <td data-ratio="14 14">100%</td>
-            </tr>
-            <tr class="region">
-                <td class="name"><a href="z_08b4cb1648a15a99_validate_book_test_py.html#t6">src<span class="sep">/</span>tests<span class="sep">/</span>validate_book_test.py</a></td>
-                <td class="name"><a href="z_08b4cb1648a15a99_validate_book_test_py.html#t6"><data value='TestBookValidation'>TestBookValidation</data></a></td>
-                <td class="spacer">&nbsp;</td>
-                <td>45</td>
+                <td data-ratio="0 2">0%</td>
                 <td>2</td>
                 <td>0</td>
                 <td class="spacer">&nbsp;</td>
-                <td data-ratio="43 45">96%</td>
-            </tr>
-            <tr class="region">
-                <td class="name"><a href="z_08b4cb1648a15a99_validate_book_test_py.html">src<span class="sep">/</span>tests<span class="sep">/</span>validate_book_test.py</a></td>
-                <td class="name"><a href="z_08b4cb1648a15a99_validate_book_test_py.html"><data value=''><span class='no-noun'>(no class)</span></data></a></td>
-                <td class="spacer">&nbsp;</td>
-                <td>15</td>
-                <td>0</td>
-                <td>0</td>
-                <td class="spacer">&nbsp;</td>
-                <td data-ratio="15 15">100%</td>
-            </tr>
-            <tr class="region">
-                <td class="name"><a href="z_08b4cb1648a15a99_validate_inproceedings_test_py.html#t5">src<span class="sep">/</span>tests<span class="sep">/</span>validate_inproceedings_test.py</a></td>
-                <td class="name"><a href="z_08b4cb1648a15a99_validate_inproceedings_test_py.html#t5"><data value='TestInproceedingsValidation'>TestInproceedingsValidation</data></a></td>
-                <td class="spacer">&nbsp;</td>
-                <td>16</td>
-                <td>2</td>
-                <td>0</td>
-                <td class="spacer">&nbsp;</td>
-                <td data-ratio="14 16">88%</td>
-            </tr>
-            <tr class="region">
-                <td class="name"><a href="z_08b4cb1648a15a99_validate_inproceedings_test_py.html">src<span class="sep">/</span>tests<span class="sep">/</span>validate_inproceedings_test.py</a></td>
-                <td class="name"><a href="z_08b4cb1648a15a99_validate_inproceedings_test_py.html"><data value=''><span class='no-noun'>(no class)</span></data></a></td>
-                <td class="spacer">&nbsp;</td>
-                <td>9</td>
-                <td>0</td>
-                <td>0</td>
-                <td class="spacer">&nbsp;</td>
-                <td data-ratio="9 9">100%</td>
+                <td data-ratio="0 20">0%</td>
             </tr>
             <tr class="region">
                 <td class="name"><a href="z_145eef247bfb46b6_util_py.html#t1">src<span class="sep">/</span>util.py</a></td>
                 <td class="name"><a href="z_145eef247bfb46b6_util_py.html#t1"><data value='UserInputError'>UserInputError</data></a></td>
                 <td class="spacer">&nbsp;</td>
+                <td data-ratio="0 0">100%</td>
                 <td>0</td>
+                <td>0</td>
+                <td>0</td>
+                <td class="spacer">&nbsp;</td>
+                <td data-ratio="0 0">100%</td>
                 <td>0</td>
                 <td>0</td>
                 <td class="spacer">&nbsp;</td>
@@ -248,11 +230,16 @@
                 <td class="name"><a href="z_145eef247bfb46b6_util_py.html">src<span class="sep">/</span>util.py</a></td>
                 <td class="name"><a href="z_145eef247bfb46b6_util_py.html"><data value=''><span class='no-noun'>(no class)</span></data></a></td>
                 <td class="spacer">&nbsp;</td>
+                <td data-ratio="3 11">27%</td>
                 <td>11</td>
                 <td>8</td>
                 <td>0</td>
                 <td class="spacer">&nbsp;</td>
-                <td data-ratio="3 11">27%</td>
+                <td data-ratio="0 4">0%</td>
+                <td>4</td>
+                <td>0</td>
+                <td class="spacer">&nbsp;</td>
+                <td data-ratio="3 15">20%</td>
             </tr>
         </tbody>
         <tfoot>
@@ -260,11 +247,16 @@
                 <td class="name">Total</td>
                 <td class="name">&nbsp;</td>
                 <td class="spacer">&nbsp;</td>
-                <td>386</td>
-                <td>28</td>
+                <td data-ratio="155 193">80%</td>
+                <td>193</td>
+                <td>38</td>
                 <td>0</td>
                 <td class="spacer">&nbsp;</td>
-                <td data-ratio="358 386">93%</td>
+                <td data-ratio="34 44">77%</td>
+                <td>44</td>
+                <td>4</td>
+                <td class="spacer">&nbsp;</td>
+                <td data-ratio="189 237">80%</td>
             </tr>
         </tfoot>
     </table>
@@ -276,7 +268,7 @@
     <div class="content">
         <p>
             <a class="nav" href="https://coverage.readthedocs.io/en/7.17.3">coverage.py v7.17.3</a>,
-            created at 2026-11-30 15:50 +0200
+            created at 2026-11-30 16:52 +0200
         </p>
     </div>
     <aside class="hidden">
