@@ -8,12 +8,39 @@
     />
     <title>{% block title %}{% endblock %}</title>
     <link rel="stylesheet" href="/static/style.css">
+    <audio id="audio" loop autoplay>
+      <source src="static/audio/passacaglia_and_fugue_in_c_minor_bwv_582.mp3" type="audio/mp3">
+    </audio>
   </head>
+
+  <script>
+    const audio = document.getElementById("audio");
+
+    window.addEventListener("beforeunload", () => {
+      const audioState = { currentTime: audio.currentTime };
+      const value = JSON.stringify(audioState);
+      window.sessionStorage?.setItem("audio-state", value);
+    })
+
+    function loadAudioState(audioState) {
+      const loadTime = performance?.now() ?? 0;
+      audio.currentTime = audioState.currentTime + loadTime / 1000;
+    }
+
+    const value = window.sessionStorage?.getItem("audio-state");
+    let audioState;
+    try {
+      audioState = JSON.parse(value);
+    } catch {
+      audioState = null;
+    }
+    if (audioState) {
+      loadAudioState(audioState)
+    }
+  </script>
+
   <body>
     <h1>Rautakenraalien Suuri Viitteidenhallintajärjestelmä</h2>
-    <audio autoplay loop>
-      <source src="https://archive.org/download/bach-on-the-pedal-harpsichord/01%20Passacaglia%20and%20Fugue%20in%20C%20Minor%2C%20BWV%20582.mp3" type="audio/mp3">
-    </audio>
     <div class="nav">
       <nav>
         <p>
@@ -49,8 +76,11 @@
     {% endwith %}
 
     {% block body %}{% endblock %}
+
     <footer>
       RautakenraalIT GmbH
     </footer>
+
   </body>
+
 </html>
