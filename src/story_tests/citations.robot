@@ -55,6 +55,41 @@ When creating a citation fails form input values stay unchanged
     Get Text  id=year  *=  1900
     Get Text  id=pages  *=  abc
 
+A citation can be edited
+    Create New Citation
+    Click  id=choose-button
+    Click  button >> text=Muokkaa
+    Get Title  ==  Muokkaa viite
+    Fill Text  id=title  updated title
+    Click  button >> text=Tallenna
+    Home Page Should Be Open
+    Get Text  body  *=  updated title
+    Get Text  body  *=  Viite muokattu.
+
+Editing fails with invalid input
+    Create New Citation
+    Click  id=choose-button
+    Click  button >> text=Muokkaa
+    Fill Text  id=pages  invalid pages
+    Click  button >> text=Tallenna
+    Get Text  body  *=  Virheelliset sivunumerot.
+    Fill Text  id=pages  12--20
+    Click  button >> text=Tallenna
+    Home Page Should Be Open
+    Get Text  body  *=  Viite muokattu.
+    Get Text  body  *=  test title
+
+Editing requires selecting exactly one citation
+    Create New Citation
+    Create New Citation
+    Get Element  input[name="1"]
+    Click  input[name="1"]
+    Get Element  input[name="2"]
+    Click  input[name="2"]
+    Click  button >> text=Muokkaa
+    Home Page Should Be Open
+    Get Text  body  *=  Valitse yksi viite muokattavaksi.
+
 *** Keywords ***
 Create New Citation
     Go To  ${NEW_CITATION_URL}
