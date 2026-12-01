@@ -1,7 +1,7 @@
 from flask import redirect, render_template, request, jsonify, flash, send_file
 from db_helper import reset_db
 from repositories.citation_repository import get_citations, get_entry_types, \
-     create_citation, delete_citation, find_citation, get_citation_by_id
+     create_citation, update_citation, delete_citation, find_citation, get_citation_by_id
 from config import app, test_env, export_dir
 from util import UserInputError, get_citation_form
 from export import export_citations
@@ -38,6 +38,32 @@ def citation_deletion():
             delete_citation(citation_id)
         flash(f"Poistettu onnistuneesti {len(citation_ids)} viitettä.", "success")
     return redirect("/")
+
+@app.route("/edit_citations", methods=["POST"])
+def edit_deletion():
+    citation_ids = list(request.form)
+    if len(citation_ids) != 1:
+        flash("Valitse yksi viite muokattavaksi.", "error")
+        return redirect("/")
+
+    citation = get_citation_by_id(citation_ids[0])
+    entry_types = get_entry_types()
+    citation_id = citation_ids[0]
+    return render_template("edit_citation.html", entry_types=entry_types, filled=citation, citation_id=citation_id)
+
+@app.route("/update_citation", methods=["POST"])
+def update_creation():
+    form = get_citation_form(request)
+    citation_id = request.form["citation_id"]
+    try:
+        citation = Citation(form)
+        update_citation(citation.get_fields(), citation_id)
+        flash("Viite muokattu.", "success")
+        return redirect("/")
+    except UserInputError as error:
+        flash(str(error), "error")
+        entry_types = get_entry_types()
+        return render_template("edit_citation.html", entry_types=entry_types, filled=form)
 
 @app.route("/export_citations", methods=["POST"])
 def citation_export():

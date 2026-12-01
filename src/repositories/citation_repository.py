@@ -23,6 +23,7 @@ ALL_FIELDS = ["entry_type",
 ALL_VALUES = [":" + field for field in ALL_FIELDS]
 ALL_FIELDS_STR = ",".join(ALL_FIELDS)
 ALL_VALUES_STR = ",".join(ALL_VALUES)
+ALL_UPDATES_STR = ", ".join(f"{field} = :{field}" for field in ALL_FIELDS)
 
 
 def get_citations():
@@ -45,6 +46,16 @@ def create_citation(form):
     sql = f"""INSERT INTO citations ({ALL_FIELDS_STR})
              VALUES ({ALL_VALUES_STR})"""
     db.session.execute(text(sql), form)
+    db.session.commit()
+
+def update_citation(form, citation_id):
+    sql = f"""UPDATE citations
+              SET {ALL_UPDATES_STR}
+              WHERE id = :id"""
+
+    params = dict(form)
+    params["id"] = citation_id
+    db.session.execute(text(sql), params)
     db.session.commit()
 
 def delete_citation(citation_id):
