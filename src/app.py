@@ -30,6 +30,18 @@ def citation_creation():
         entry_types = get_entry_types()
         return render_template("new_citation.html", entry_types=entry_types, filled=form)
 
+# To use this route you have to know and use the citation's database id after citation/
+@app.route("/citation/<int:citation_id>")
+def show_citation(citation_id):
+    # get all citations from the database, in a form of a list of dictionaries
+    all_citations = get_citations()
+    # pick the single dictionary where the id matches the citation_id
+    citation = next((c for c in all_citations if c["id"] == citation_id), None)
+    if not citation:
+        return "Citation not found", 404
+    # the whole dictionary is passed to the template.
+    return render_template("citation.html", citation=citation)
+
 @app.route("/delete_citations", methods=["POST"])
 def citation_deletion():
     citation_ids = list(request.form)

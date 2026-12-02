@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+
+{% block title %}Viite{% endblock %}
+
+{% block body %}
+<!-- all data of a single citation fetched by its ID -->
+{% if citation %}
+  {{ citation.title }}
+  {% for key, attribute in citation.items() %}
+    {% if attribute != "" %}
+      {{ key }}: {{ attribute }}<br>
+    {% endif %}
+  {% endfor %}
+
+  <form action="/edit_citation/{{ citation.id }}" method="post">
+    <button class="button" formaction="/edit_citation" id="delete-button" type="submit">Muokkaa</button>
+  </form>
+
+  <script src="/static/table.js"></script>
+
+  <form method="post" onsubmit="return promptPooki();">
+    <button class="button" formaction="/delete_citations" id="delete-button" type="submit">Poista</button>
+  </form>
+{% else %}
+  <p>Citation not found.</p>
+{% endif %}
+{% endblock %}
