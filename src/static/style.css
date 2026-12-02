@@ -1,15 +1,15 @@
 @font-face {
-    font-family: 'Tannenberg Fett';
-    font-style: normal;
-    font-weight: 400;
-    src: local('Tannenberg Fett'), url('https://fonts.cdnfonts.com/s/8196/TannenbergFett.woff') format('woff');
+  font-family: 'Times New Roman';
+  font-style: normal;
+  font-weight: 400;
+  src: local('Times New Roman');
 }
 
 body {
   background: #000000;
   color: gold;
   margin: auto;
-  font-family: 'Tannenberg Fett', sans-serif;
+  font-family: 'Times New Roman', Times, serif;
   line-height: 1.6;
   text-align: center;
 }
