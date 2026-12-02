@@ -12,8 +12,8 @@
     {% endif %}
   {% endfor %}
 
-  <form action="/edit_citation/{{ citation.id }}" method="post">
-    <button class="button" formaction="/edit_citation" id="delete-button" type="submit">Muokkaa</button>
+  <form action="/edit_citations" method="post">
+    <button class="button" formaction="/edit_citations" id="edit-button" type="submit">Muokkaa</button>
   </form>
 
   <script src="/static/table.js"></script>
