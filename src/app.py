@@ -61,7 +61,8 @@ def edit_deletion():
     citation = get_citation_by_id(citation_ids[0])
     entry_types = get_entry_types()
     citation_id = citation_ids[0]
-    return render_template("edit_citation.html", entry_types=entry_types, filled=citation, citation_id=citation_id)
+    return render_template("edit_citation.html", entry_types=entry_types,
+                           filled=citation, citation_id=citation_id)
 
 @app.route("/update_citation", methods=["POST"])
 def update_creation():

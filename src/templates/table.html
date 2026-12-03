@@ -1,4 +1,4 @@
-<form method="post" onsubmit="return promptPooki();">
+<form method="post"">
 
   <table class="citation-table">
 
@@ -26,7 +26,7 @@
 
   </table>
 
-  <button class="button" formaction="/delete_citations" id="delete-button" type="submit">Poista</button>
+  <button class="button" formaction="/delete_citations" id="delete-button" type="submit" onClick="return promptPooki()">Poista</button>
   <button class="button" formaction="/edit_citations" id="edit-button" type="submit">Muokkaa</button>
   <button class="button" formaction="/export_citations" id="export-button" type="submit">Ulosta</button>
 
