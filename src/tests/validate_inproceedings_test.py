@@ -1,5 +1,5 @@
 import unittest
-from entities.citation import Citation
+from entities.citation import create_citation_object
 from util import UserInputError
 
 class TestInproceedingsValidation(unittest.TestCase):
@@ -25,7 +25,7 @@ class TestInproceedingsValidation(unittest.TestCase):
 
     def test_inproceedings_passes(self):
         try:
-            Citation(self.inproceedings_form)
+            create_citation_object(self.inproceedings_form)
         except UserInputError:
             self.fail("Citation raised exception unexpectedly.")
 
@@ -34,14 +34,14 @@ class TestInproceedingsValidation(unittest.TestCase):
             with self.subTest(field=field), self.assertRaises(UserInputError):
                 form = self.inproceedings_form.copy()
                 form[field] = "   "
-                Citation(form)
+                create_citation_object(form)
 
     def test_inproceedings_with_non_numeric_volume_raises_error(self):
         with self.assertRaises(UserInputError):
             self.inproceedings_form["volume"] = " a1b2  "
-            Citation(self.inproceedings_form)
+            create_citation_object(self.inproceedings_form)
 
     def test_inproceedings_with_whitespace_note_raises_error(self):
         with self.assertRaises(UserInputError):
             self.inproceedings_form["note"] = "   "
-            Citation(self.inproceedings_form)
+            create_citation_object(self.inproceedings_form)

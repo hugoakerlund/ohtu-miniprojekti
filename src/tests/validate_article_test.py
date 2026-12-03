@@ -1,5 +1,5 @@
 import unittest
-from entities.citation import Citation
+from entities.citation import create_citation_object
 from util import UserInputError
 
 class TestArticleValidation(unittest.TestCase):
@@ -20,7 +20,7 @@ class TestArticleValidation(unittest.TestCase):
 
     def test_article_passes(self):
         try:
-            Citation(self.article_form)
+            create_citation_object(self.article_form)
         except UserInputError:
             self.fail("Citation raised exception unexpectedly.")
 
@@ -30,18 +30,18 @@ class TestArticleValidation(unittest.TestCase):
             self.article_form["title"] = ""
             self.article_form["year"] = ""
             self.article_form["journal"] = ""
-            Citation(self.article_form)
+            create_citation_object(self.article_form)
 
     def test_article_incorrect_entry_type_causes_error(self):
         with self.assertRaises(UserInputError):
             self.article_form["entry_type"] = "INCORRECT"
-            Citation(self.article_form)
+            create_citation_object(self.article_form)
 
     def test_article_with_too_long_fields_causes_error(self):
         with self.assertRaises(UserInputError):
             long_title = "a" * 5000
             self.article_form["title"] = long_title
-            Citation(self.article_form)
+            create_citation_object(self.article_form)
 
     def test_article_with_a_large_number_of_authors_succeeds(self):
         self.article_form["author"] = """Charles R. Harris, K. Jarrod Millman, Stéfan J. van der Walt, Ralf
@@ -56,7 +56,7 @@ class TestArticleValidation(unittest.TestCase):
     def test_article_with_incorrect_year_causes_error(self):
         with self.assertRaises(UserInputError):
             self.article_form["year"] = "abc"
-            Citation(self.article_form)
+            create_citation_object(self.article_form)
 
         self.article_form["year"] = "2000"
         self.test_article_passes()
@@ -64,7 +64,7 @@ class TestArticleValidation(unittest.TestCase):
     def test_article_with_incorrect_month_causes_error(self):
         with self.assertRaises(UserInputError):
             self.article_form["month"] = "abc"
-            Citation(self.article_form)
+            create_citation_object(self.article_form)
 
         self.article_form["month"] = "2"
         self.test_article_passes()
@@ -72,10 +72,10 @@ class TestArticleValidation(unittest.TestCase):
     def test_article_with_incorrect_pages_causes_error(self):
         with self.assertRaises(UserInputError):
             self.article_form["pages"] = "abc"
-            Citation(self.article_form)
+            create_citation_object(self.article_form)
 
             self.article_form["pages"] = "1,  10--9"
-            Citation(self.article_form)
+            create_citation_object(self.article_form)
 
     def test_article_with_different_correct_page_entries_succeeds(self):
         self.article_form["pages"] = "1,2,3,4,5,6"

@@ -5,7 +5,7 @@ from repositories.citation_repository import get_citations, get_entry_types, \
 from config import app, test_env, export_dir
 from util import UserInputError, get_citation_form
 from export import export_citations
-from entities.citation import Citation
+from entities.citation import create_citation_object
 
 @app.route("/")
 def index():
@@ -21,7 +21,7 @@ def new_citation(filled=None):
 def citation_creation():
     form = get_citation_form(request)
     try:
-        citation = Citation(form)
+        citation = create_citation_object(form)
         create_citation(citation.get_fields())
         flash("Viite luotu.", "success")
         return redirect("/")
@@ -69,7 +69,7 @@ def update_creation():
     form = get_citation_form(request)
     citation_id = request.form["citation_id"]
     try:
-        citation = Citation(form)
+        citation = create_citation_object(form)
         update_citation(citation.get_fields(), citation_id)
         flash("Viite muokattu.", "success")
         return redirect("/")
@@ -87,7 +87,7 @@ def citation_export():
         citations = []
         for citation in citation_ids:
             form = get_citation_by_id(citation)
-            citation = Citation(form)
+            citation = create_citation_object(form)
             citations.append(citation)
         export_citations(citations, path)
         return send_file(path, as_attachment=True)

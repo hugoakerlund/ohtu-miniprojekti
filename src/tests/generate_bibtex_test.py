@@ -1,5 +1,5 @@
 import unittest
-from entities.citation import Citation
+from entities.citation import create_citation_object
 from util import UserInputError
 
 class TestBibtexGeneration(unittest.TestCase):
@@ -25,7 +25,7 @@ class TestBibtexGeneration(unittest.TestCase):
                      '  journal = {journal},\n'
                      '  year    = {1900}\n'
                      '}')
-        result = Citation(self.article_form).generate_bibtex()
+        result = create_citation_object(self.article_form).generate_bibtex()
 
         self.assertEqual(expected, result)
 
@@ -49,11 +49,11 @@ class TestBibtexGeneration(unittest.TestCase):
                      '  note    = {note},\n'
                      '  annote  = {annote}\n'
                      '}')
-        result = Citation(self.article_form).generate_bibtex()
+        result = create_citation_object(self.article_form).generate_bibtex()
         self.assertEqual(expected, result)
 
     def test_optional_fields_are_omitted_when_none(self):
-            result = Citation(self.article_form).generate_bibtex()
+            result = create_citation_object(self.article_form).generate_bibtex()
 
             self.assertNotIn("volume", result)
             self.assertNotIn("number", result)
@@ -69,7 +69,7 @@ class TestBibtexGeneration(unittest.TestCase):
         self.article_form["year"] = "1974"
         self.article_form["publisher"] = "Association for Computing Machinery"
 
-        result = Citation(self.article_form).generate_bibtex()
+        result = create_citation_object(self.article_form).generate_bibtex()
 
         self.assertTrue(result.startswith("@article{knuthstatements74,\n"))
 
@@ -77,7 +77,7 @@ class TestBibtexGeneration(unittest.TestCase):
     def test_field_alignment_uses_longest_field_name(self):
         self.article_form["annote"] = "extra"
 
-        result = Citation(self.article_form).generate_bibtex()
+        result = create_citation_object(self.article_form).generate_bibtex()
 
         self.assertIn('  author  = {author}', result)
         self.assertIn('  annote  = {extra}', result)
@@ -87,14 +87,14 @@ class TestBibtexGeneration(unittest.TestCase):
         self.article_form["volume"] = "2"
         self.article_form["pages"] = "10--20"
 
-        result = Citation(self.article_form).generate_bibtex()
+        result = create_citation_object(self.article_form).generate_bibtex()
 
         self.assertLess(result.index('journal ='), result.index('year    ='))
         self.assertLess(result.index('year    ='), result.index('volume  ='))
         self.assertLess(result.index('volume  ='), result.index('pages   ='))
 
     def test_entry_type_is_in_output(self):
-        result = Citation(self.article_form).generate_bibtex()
+        result = create_citation_object(self.article_form).generate_bibtex()
         self.assertTrue(result.startswith("@article{"))
         self.assertTrue(result.endswith("\n}"))
 
@@ -103,21 +103,21 @@ class TestBibtexGeneration(unittest.TestCase):
         self.article_form["note"] = ""
         self.article_form["volume"] = ""
 
-        result = Citation(self.article_form).generate_bibtex()
+        result = create_citation_object(self.article_form).generate_bibtex()
 
         self.assertNotIn("note", result)
         self.assertNotIn("volume", result)
 
     def test_whitespace_between_pages_gets_stripped_out(self):
         self.article_form["pages"] = "1,   20,   30"
-        result = Citation(self.article_form).generate_bibtex()
+        result = create_citation_object(self.article_form).generate_bibtex()
         self.assertIn('  pages   = {1,20,30}\n', result)
 
         self.article_form["pages"] = "1,   100--23333,         30"
-        result = Citation(self.article_form).generate_bibtex()
+        result = create_citation_object(self.article_form).generate_bibtex()
         self.assertIn('  pages   = {1,100--23333,30}\n', result)
 
         self.article_form["pages"] = "33,  1,  5--10,    30"
-        result = Citation(self.article_form).generate_bibtex()
+        result = create_citation_object(self.article_form).generate_bibtex()
         self.assertIn('  pages   = {33,1,5--10,30}\n', result)
 

@@ -1,5 +1,5 @@
 import unittest
-from entities.citation import Citation
+from entities.citation import create_citation_object
 from export import write_to_file, export_citations
 
 class TestBibtexExport(unittest.TestCase):
@@ -85,9 +85,9 @@ class TestBibtexExport(unittest.TestCase):
                      '  booktitle = {booktitle}\n'
                      '}\n')
 
-        article = Citation(article_form)
-        book = Citation(book_form)
-        inproceedings = Citation(inproceedings_form)
+        article = create_citation_object(article_form)
+        book = create_citation_object(book_form)
+        inproceedings = create_citation_object(inproceedings_form)
         export_citations([article, book, inproceedings], self.export_path)
         contents = open(self.export_path, "r").read()
         self.assertEqual(expected, contents)
