@@ -6,18 +6,14 @@
       <th>Otsikko</th>
       <th>Viitemerkintätyyppi</th>
       <th>Tekijä</th>
-      <th></th>
-      <th></th>
+      <th>Valitse</th>
     </tr>
 
     {% for citation in citations %}
     <tr>
-      <td>{{ citation.title }}</td>
+      <td><a href ="/citation/{{ citation.id }}">{{ citation.title }}</a></td>
       <td>{{ citation.entry_type }}</td>
       <td>{{ citation.author }}</td>
-      <td>
-        <a href="/citation/{{ citation.id }}">Avaa viite</a>
-      </td>
       <td>
         <input class="checkbox" type="checkbox" name="{{ citation.id }}" id="choose-button" onclick="updateButtons()">
       </td>
