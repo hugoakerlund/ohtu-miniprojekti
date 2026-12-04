@@ -72,8 +72,9 @@ class CitationValidator:
 
     def _validate_optional_fields(self, form):
         for optional_field in self._optional_fields:
-            if form[optional_field]:
-                validated_field = self._validate_field(optional_field, form[optional_field])
+            value = form.get(optional_field)
+            if value:
+                validated_field = self._validate_field(optional_field, value)
                 self._validated_fields[optional_field] = validated_field
 
     def _validate_field(self, field, value):
