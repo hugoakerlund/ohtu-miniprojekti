@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Tuo viite DOI-tunnuksella
+{% endblock %}
+
+{% block body %}
+
+<h2>Hae viitetiedot DOI-tunnuksella</h2>
+
+<form action="/doi_import" method="post">
+  <table class="form-table">
+    <tr>
+      <td class="label"><label for="doi">DOI:</label></td>
+      <td class="control">
+        <input class="input" id="doi" name="doi" type="text" value="{{ doi }}" required />
+      </td>
+    </tr>
+  </table>
+  <button id="fetch-doi" type="submit">Hae viitetiedot</button>
+</form>
+
+{% if filled %}
+{% include "form.html" %}
+
+<h2>Muokkaa tuotua viitettä</h2>
+
+<form action="/create_citation" method="post">
+  <table class="form-table" id="form-table">
+    <tr>
+      <td class="label"><label for="entry-type">Viitemerkintätyyppi:</label></td>
+      <td class="control">
+        <select class="select" id="entry-type" name="entry-type" onchange="updateForm()">
+          {% set current = filled.entry_type %}
+          {% for entry_type in entry_types %}
+          <option value="{{ entry_type }}" {% if entry_type == current %} selected {% endif %}>
+            {{ entry_type }}
+          </option>
+          {% endfor %}
+        </select>
+      </td>
+    </tr>
+  </table>
+
+  <input type="hidden" name="entry_type" id="form-entry-type"/>
+  <p>Haluatko lisätä tämän viitteen tietokantaan?</p>
+  <button id="submit" type="submit">Lisää tietokantaan</button>
+</form>
+
+<script>
+  updateForm()
+</script>
+{% endif %}
+
+{% endblock %}
