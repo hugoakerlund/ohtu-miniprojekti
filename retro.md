@@ -56,6 +56,31 @@ Vähemmän:
 - 
 
 Parannuskohteet:
-1. Tasaisempi työjako saavutetaan noudattamalla Backlogien työjakoa.
-2. Työjako kirjattu etukäteen.
-3. Ei muuteta toimivia palikoita ilman kommunikointia esim. backlogin kautta.
+1. Tasaisempi työjako saavutetaan noudattamalla Backlogien työjakoa. (toteutunut)
+2. Työjako kirjattu etukäteen. (toteutunut)
+3. Ei muuteta toimivia palikoita ilman kommunikointia esim. backlogin kautta. (toteutunut)
+
+## Sprintin 3. retrospektiivi
+(muistiinpanoja):
+
+Aloittaa:
+- 
+
+Lopettaa:
+- Lopettaa uusien käytänteiden aloittaminen
+
+Jatkaa:
+- 
+
+Enemmän:
+- Enemmän backlogin ylläpitoa
+- Järkeviä committeja
+
+Vähemmän: 
+- Vähemmän isoja viime hetken muutoksia
+- Copypastea koodissa
+
+Parannuskohteet:
+1. Kommitit järkevän kokoisia ja järkevää sisältöä.
+2. Ei tehdä isoja muutoksia 3 tuntia ennen palautusta.
+3. Harjoitetaan backlogin ylläpitoa.
