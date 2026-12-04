@@ -9,8 +9,6 @@ Luo uusi viite
 
 {% include "form.html" %}
 
-<h2>Luo uusi viite</h2>
-
 <form action="/create_citation" method="post">
   <table class="form-table" id="form-table">
 
@@ -37,5 +35,9 @@ Luo uusi viite
 <script>
   updateForm()
 </script>
+
+<style>
+  #new-citation-page { color: #880808 }
+</style>
 
 {% endblock %}

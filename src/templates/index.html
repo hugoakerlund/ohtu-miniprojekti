@@ -4,14 +4,12 @@
 Viitteidenhallintajärjestelmä
 {% endblock %}
 
+
 {% block body %}
 
 <script src="/static/table.js"></script>
 
-<h2>Etusivu</h2>
-
 Järjestelmässä on tällä hetkellä viitteitä {{ citations | count }} kpl. <br/>
-
 
 {% if citations %}
 
@@ -24,5 +22,9 @@ Järjestelmässä on tällä hetkellä viitteitä {{ citations | count }} kpl. <
 </script>
 
 {% endif %}
+
+<style>
+  #home-page { color: #880808 }
+</style>
 
 {% endblock %}

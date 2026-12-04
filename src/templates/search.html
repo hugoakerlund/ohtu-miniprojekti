@@ -8,8 +8,6 @@ Viitteidenhallintajärjestelmä
 
 <script src="/static/table.js"></script>
 
-<h2>Haku</h2>
-
 <form action="/search" method="get">
   <label for="content">Hae:</label>
   <input type="text" name="query">
@@ -30,5 +28,9 @@ Viitteidenhallintajärjestelmä
 <script>
   updateButtons();
 </script>
+
+<style>
+  #search-page { color: #880808 }
+</style>
 
 {% endblock %}
