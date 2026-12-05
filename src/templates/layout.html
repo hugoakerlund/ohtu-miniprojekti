@@ -9,7 +9,7 @@
     <title>{% block title %}{% endblock %}</title>
     <link rel="stylesheet" href="/static/style.css">
     <audio id="audio" loop autoplay>
-      <source src="static/audio/passacaglia_and_fugue_in_c_minor_bwv_582.mp3" type="audio/mp3">
+      <source src="/static/audio/passacaglia_and_fugue_in_c_minor_bwv_582.mp3" type="audio/mp3">
     </audio>
   </head>
 
@@ -36,6 +36,9 @@
     }
     if (audioState) {
       loadAudioState(audioState)
+    }
+    if (audio.paused) {
+      audio.play()
     }
   </script>
 
