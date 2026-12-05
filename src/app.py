@@ -18,19 +18,16 @@ def new_citation(filled=None):
     entry_types = get_entry_types()
     return render_template("new_citation.html", entry_types=entry_types, filled=filled)
 
-@app.route("/doi_import", methods=["GET", "POST"])
-def doi_import_page():
+@app.route("/doi_import", methods=["POST"])
+def doi_import(filled=None):
     entry_types = get_entry_types()
     doi = request.form.get("doi", "").strip()
-    filled = None
     if request.method == "POST":
         try:
             filled = import_doi_reference(doi).get_fields()
         except (ValueError, RuntimeError, UserInputError) as error:
             flash(str(error), "error")
-    return render_template(
-        "doi_import.html", entry_types=entry_types, filled=filled, doi=doi
-    )
+    return render_template("new_citation.html", entry_types=entry_types, filled=filled, doi=doi)
 
 @app.route("/create_citation", methods=["POST"])
 def citation_creation():

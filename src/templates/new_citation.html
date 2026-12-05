@@ -9,28 +9,32 @@ Luo uusi viite
 
 {% include "form.html" %}
 
+<form action="/doi_import" method="post">
+    <button id="doi-button" type="submit">Täytä DOI-tunnisteella</button>
+    <input class="input" id="doi-input" name="doi" type="text" value="{{ doi }}" />
+</form>
+
 <form action="/create_citation" method="post">
   <table class="form-table" id="form-table">
-
     <tr>
-      <td class="label"><label for="entry-type">Viitemerkintätyyppi:</label></td>
-      <td class="control">
-        <select class="select" id="entry-type" name="entry-type" onchange="updateForm()">
-          {% set current = filled.entry_type %}
-          {% for entry_type in entry_types %}
-          <option value="{{ entry_type }}" {% if entry_type == current %} selected {% endif %}>
-            {{ entry_type }}
-            {% endfor %}
-        </select>
-      </td>
+        <td class="label"><label for="entry-type">Viitemerkintätyyppi:</label></td>
+        <td class="control">
+          <select class="select" id="entry-type" name="entry-type" onchange="updateForm()">
+            {% set current = filled.entry_type %}
+            {% for entry_type in entry_types %}
+            <option value="{{ entry_type }}" {% if entry_type == current %} selected {% endif %}>
+              {{ entry_type }}
+              {% endfor %}
+          </select>
+        </td>
     </tr>
-
   </table>
 
   <input type="hidden" name="entry_type" id="form-entry-type"/>
   <button id="submit" type="submit">Luo viite</button>
-
 </form>
+
+
 
 <script>
   updateForm()

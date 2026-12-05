@@ -1,4 +1,5 @@
-# Import doi data over net from Crossref and convert it to a Citation. Doesn not support classes not supported by Citation class.
+""" Import doi data over net from Crossref and convert it to a Citation. Does
+not support classes not supported by Citation class."""
 
 import json
 import re
@@ -24,18 +25,18 @@ def _normalize_doi(doi: str) -> str:
         r"^https?://(?:dx\.)?doi\.org/", "", doi.strip(), flags=re.IGNORECASE
     )
     if not normalized_doi or not re.match(r"^10\.\d{4,9}/\S+$", normalized_doi):
-        raise ValueError("Please provide a valid DOI")
+        raise ValueError("Virheellinen DOI-tunniste.")
     return normalized_doi
 
 # Error handling
 def _raise_crossref_error(exc: Exception, doi: str):
     if isinstance(exc, HTTPError):
         if exc.code == 404:
-            raise ValueError(f"DOI not found: {doi}") from exc
-        raise RuntimeError(f"Crossref request failed (HTTP {exc.code})") from exc
+            raise ValueError(f"DOI-tunnistetta ei löytynyt: {doi}.") from exc
+        raise RuntimeError(f"Crossref pyyntö epäonnistui (HTTP {exc.code}).") from exc
     if isinstance(exc, (URLError, TimeoutError)):
-        raise RuntimeError("Could not retrieve DOI metadata from Crossref") from exc
-    raise RuntimeError("Crossref returned invalid DOI metadata") from exc
+        raise RuntimeError("DOI-tunnisteen metatietojen noutaminen epäonnistui.") from exc
+    raise RuntimeError("Crossref palautti virheelliset metatiedot DOI-tunnisteelle.") from exc
 
 # Takes care of fetching over network and parsing.
 def _fetch_crossref_record(doi: str) -> dict[str, Any]:
@@ -48,6 +49,7 @@ def _fetch_crossref_record(doi: str) -> dict[str, Any]:
             return json.loads(response.read().decode("utf-8"))["message"]
     except (HTTPError, URLError, TimeoutError, json.JSONDecodeError, KeyError) as exc:
         _raise_crossref_error(exc, doi)
+    return None
 
 # Creates the citation object from a Crossref record.
 # TODO: Separate into smaller methods
@@ -65,7 +67,7 @@ def _citation_from_record(record: dict[str, Any]) -> Citation:
     )
     date_parts = publication.get("date-parts", [[]])
     year = date_parts[0][0] if date_parts and date_parts[0] else None
-    
+
     authors = [
         " ".join(value for value in (person.get("given"), person.get("family")) if value)
         for person in record.get("author", [])
@@ -73,7 +75,7 @@ def _citation_from_record(record: dict[str, Any]) -> Citation:
     # Potential string/numeric conflict here
     pages = str(record.get("page") or record.get("article-number") or "")
     pages = re.sub(r"(?<=\d)-(?=\d)", "--", pages)
-    
+
     editor = " and ".join(
         " ".join(
             value for value in (person.get("given"), person.get("family")) if value
@@ -127,20 +129,3 @@ def import_doi_reference(doi: str) -> Citation:
     normalized_doi = _normalize_doi(doi)
     record = _fetch_crossref_record(normalized_doi)
     return _citation_from_record(record)
-
-
-if __name__ == "__main__":
-
-    citation = import_doi_reference("10.1038/s41586-020-2649-2")
-    fields = citation.get_fields()
-    for key, value in fields.items():
-        print(f"{key}: {value}")
-
-    citation = import_doi_reference(
-        "https://doi.org/10.4324/9781003021339"
-    )
-    fields = citation.get_fields()
-    for key, value in fields.items():
-        print(f"{key}: {value}")
-        
-
