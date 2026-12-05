@@ -27,7 +27,7 @@ class TestDoiImportRoute(unittest.TestCase):
         })
 
         with patch("app.get_entry_types", return_value=["article"]), \
-             patch("app.import_doi_reference", return_value=imported), \
+             patch("app.import_doi_citation", return_value=imported), \
              patch("app.create_citation") as save_citation:
             response = self.client.post(
                 "/doi_import", data={"doi": "10.1234/example"}
@@ -54,7 +54,7 @@ class TestDoiImportRoute(unittest.TestCase):
 
     def test_import_error_retains_doi_without_saving(self):
         with patch("app.get_entry_types", return_value=["article"]), \
-             patch("app.import_doi_reference", side_effect=ValueError("DOI not found")), \
+             patch("app.import_doi_citation", side_effect=ValueError("DOI not found")), \
              patch("app.create_citation") as save_citation:
             response = self.client.post(
                 "/doi_import", data={"doi": "10.1234/missing"}

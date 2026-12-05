@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from doi_import import import_doi_reference
+from doi_import import import_doi_citation
 from entities.citation import Article
 from util import UserInputError
 
@@ -23,7 +23,7 @@ class TestDoiImport(unittest.TestCase):
             "page": "10-20",
         }
 
-        citation = import_doi_reference("10.1234/example")
+        citation = import_doi_citation("10.1234/example")
 
         self.assertIsInstance(citation, Article)
         self.assertEqual({
@@ -58,7 +58,7 @@ class TestDoiImport(unittest.TestCase):
             "created": {"date-parts": [[2024]]},
         }
 
-        citation = import_doi_reference("10.1234/example")
+        citation = import_doi_citation("10.1234/example")
 
         self.assertEqual("book", citation.get_fields()["entry_type"])
         self.assertEqual("A publisher", citation.get_fields()["publisher"])
@@ -73,7 +73,7 @@ class TestDoiImport(unittest.TestCase):
             "created": {"date-parts": [[2024]]},
         }
 
-        citation = import_doi_reference("10.1234/example")
+        citation = import_doi_citation("10.1234/example")
 
         self.assertEqual("inproceedings", citation.get_fields()["entry_type"])
         self.assertEqual("A conference", citation.get_fields()["booktitle"])
@@ -83,7 +83,7 @@ class TestDoiImport(unittest.TestCase):
         fetch_record.return_value = {"type": "dataset"}
 
         with self.assertRaisesRegex(ValueError, "Unsupported Crossref work type"):
-            import_doi_reference("10.1234/example")
+            import_doi_citation("10.1234/example")
 
     @patch("doi_import._fetch_crossref_record")
     def test_import_rejects_missing_required_numeric_year(self, fetch_record):
@@ -95,7 +95,7 @@ class TestDoiImport(unittest.TestCase):
         }
 
         with self.assertRaisesRegex(UserInputError, "year"):
-            import_doi_reference("10.1234/example")
+            import_doi_citation("10.1234/example")
 
     @patch("doi_import._fetch_crossref_record")
     def test_import_omits_non_numeric_optional_issue(self, fetch_record):
@@ -108,6 +108,6 @@ class TestDoiImport(unittest.TestCase):
             "issue": "1-3",
         }
 
-        citation = import_doi_reference("10.1234/example")
+        citation = import_doi_citation("10.1234/example")
 
         self.assertEqual("", citation.get_fields()["number"])

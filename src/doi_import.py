@@ -11,7 +11,6 @@ from urllib.request import Request, urlopen
 
 from entities.citation import Citation, create_citation_object
 
-# What crossref spits out =/= our internals
 # NOTE: These need to be updated if more citation type support is wanted
 CROSSREF_ENTRY_TYPES = {
     "journal-article": "article",
@@ -19,7 +18,11 @@ CROSSREF_ENTRY_TYPES = {
     "proceedings-article": "inproceedings",
 }
 
-# This looks needlessly complex but it simply validates the DOI format and removes the URL part.
+def import_doi_citation(doi: str) -> Citation:
+    normalized_doi = _normalize_doi(doi)
+    record = _fetch_crossref_record(normalized_doi)
+    return _citation_from_record(record)
+
 def _normalize_doi(doi: str) -> str:
     normalized_doi = re.sub(
         r"^https?://(?:dx\.)?doi\.org/", "", doi.strip(), flags=re.IGNORECASE
@@ -28,17 +31,6 @@ def _normalize_doi(doi: str) -> str:
         raise ValueError("Virheellinen DOI-tunniste.")
     return normalized_doi
 
-# Error handling
-def _raise_crossref_error(exc: Exception, doi: str):
-    if isinstance(exc, HTTPError):
-        if exc.code == 404:
-            raise ValueError(f"DOI-tunnistetta ei löytynyt: {doi}.") from exc
-        raise RuntimeError(f"Crossref pyyntö epäonnistui (HTTP {exc.code}).") from exc
-    if isinstance(exc, (URLError, TimeoutError)):
-        raise RuntimeError("DOI-tunnisteen metatietojen noutaminen epäonnistui.") from exc
-    raise RuntimeError("Crossref palautti virheelliset metatiedot DOI-tunnisteelle.") from exc
-
-# Takes care of fetching over network and parsing.
 def _fetch_crossref_record(doi: str) -> dict[str, Any]:
     request = Request(
         "https://api.crossref.org/works/" + quote(doi, safe="/"),
@@ -51,81 +43,109 @@ def _fetch_crossref_record(doi: str) -> dict[str, Any]:
         _raise_crossref_error(exc, doi)
     return None
 
-# Creates the citation object from a Crossref record.
-# TODO: Separate into smaller methods
+def _raise_crossref_error(exc: Exception, doi: str):
+    if isinstance(exc, HTTPError):
+        if exc.code == 404:
+            raise ValueError(f"DOI-tunnistetta ei löytynyt: {doi}.") from exc
+        raise RuntimeError(f"Crossref pyyntö epäonnistui (HTTP {exc.code}).") from exc
+    if isinstance(exc, (URLError, TimeoutError)):
+        raise RuntimeError("DOI-tunnisteen metatietojen noutaminen epäonnistui.") from exc
+    raise RuntimeError("Crossref palautti virheelliset metatiedot DOI-tunnisteelle.") from exc
+
 def _citation_from_record(record: dict[str, Any]) -> Citation:
+    getters = {
+            "entry_type" : _get_entry_type,
+            "author": _get_author,
+            "title": _get_title,
+            "journal": _get_journal,
+            "year": _get_year,
+            "volume": _get_volume,
+            "number": _get_number,
+            "pages": _get_pages,
+            "month": _get_month,
+            "booktitle": _get_booktitle,
+            "note": None,
+            "annote": None,
+            "howpublished": None,
+            "editor": _get_editor,
+            "series": None,
+            "address": _get_address,
+            "organization": None,
+            "publisher": _get_publisher,
+            }
+
+    form = {field: getter(record) for field, getter in getters.items() if getter}
+    return create_citation_object(form)
+
+def _get_entry_type(record):
     crossref_type = record.get("type")
     entry_type = CROSSREF_ENTRY_TYPES.get(crossref_type)
     if entry_type is None:
         raise ValueError(f"Unsupported Crossref work type: {crossref_type}")
+    return entry_type
 
+def _get_title(record):
+    return (record.get("title") or [""])[0]
 
-    publication = (
-        record.get("published-print")
-        or record.get("published-online")
-        or record.get("created", {})
-    )
+def _get_author(record):
+    authors = _get_full_names_in_field(record, "author")
+    return " and ".join(authors)
+
+def _get_full_names_in_field(record, field):
+    return [" ".join(value for value in (person.get("given"), person.get("family")) if value)
+    for person in record.get(field, [])]
+
+def _get_journal(record):
+    return (record.get("container-title") or [""])[0]
+
+def _get_year(record):
+    publication = _get_publication(record)
     date_parts = publication.get("date-parts", [[]])
-    year = date_parts[0][0] if date_parts and date_parts[0] else None
+    year = date_parts[0][0] if date_parts and date_parts[0] else ""
+    return _validate_digit(year)
 
-    authors = [
-        " ".join(value for value in (person.get("given"), person.get("family")) if value)
-        for person in record.get("author", [])
-    ]
-    # Potential string/numeric conflict here
+def _get_publication(record):
+    return record.get("published-print") or \
+    record.get("published-online") or \
+    record.get("created", {})
+
+def _get_volume(record):
+    volume = record.get("volume") or ""
+    return _validate_digit(volume)
+
+def _get_number(record):
+    number = record.get("issue") or ""
+    return _validate_digit(number)
+
+def _validate_digit(value):
+    try:
+        value = str(int(value))
+    except (TypeError, ValueError):
+        value = ""
+    if not value.isdigit():
+        value = ""
+    return value
+
+def _get_pages(record):
     pages = str(record.get("page") or record.get("article-number") or "")
-    pages = re.sub(r"(?<=\d)-(?=\d)", "--", pages)
+    return re.sub(r"(?<=\d)-(?=\d)", "--", pages)
 
-    editor = " and ".join(
-        " ".join(
-            value for value in (person.get("given"), person.get("family")) if value
-        )
-        for person in record.get("editor", [])
-    )
-    if not editor:
-        editor = " and ".join(authors) if authors else ""
+def _get_month(record):
+    publication = _get_publication(record)
+    date_parts = publication.get("date-parts", [[]])
+    return date_parts[0][1] if date_parts and len(date_parts[0]) > 1 else ""
 
-    form = {
-        "entry_type": entry_type,
-        "author": " and ".join(authors),
-        "editor": editor,
-        "title": (record.get("title") or [""])[0],
-        "journal": (record.get("container-title") or [""])[0],
-        "booktitle": (record.get("container-title") or [""])[0],
-        "year": year or "",
-        "volume": record.get("volume") or "",
-        "number": record.get("issue") or "",
-        "pages": pages,
-        "month": "",
-        "note": "",
-        "annote": "",
-        "series": "",
-        "address": record.get("publisher-location") or "",
-        "organization": "",
-        "publisher": record.get("publisher") or "",
-        "howpublished": "",
-    }
+def _get_booktitle(record):
+    return (record.get("container-title") or [""])[0]
 
-    # Karsii numero fucgg...tionaalisuutta
-    for field in ("volume", "number", "year"):
-        try:
-            form[field] = str(int(form[field]))
-        except (TypeError, ValueError):
-            form[field] = ""
-        if not form[field].isdigit():
-            form[field] = ""
+def _get_editor(record):
+    editors = _get_full_names_in_field(record, "editor")
+    if len(editors) == 0:
+        return _get_author(record)
+    return " and ".join(editors)
 
-    # Karsii pois turhat kentät
-    form = {
-        key: value
-        for key, value in form.items()
-        if value is not None and value != ""
-    }
-    return create_citation_object(form)
+def _get_address(record):
+    return record.get("publisher-location") or ""
 
-# Main function to be called from other modules
-def import_doi_reference(doi: str) -> Citation:
-    # Record is a dict with metadata
-    normalized_doi = _normalize_doi(doi)
-    record = _fetch_crossref_record(normalized_doi)
-    return _citation_from_record(record)
+def _get_publisher(record):
+    return record.get("publisher") or ""

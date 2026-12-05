@@ -6,7 +6,7 @@ from config import app, test_env, export_dir
 from util import UserInputError, get_citation_form
 from export import export_citations
 from entities.citation import create_citation_object
-from doi_import import import_doi_reference
+from doi_import import import_doi_citation
 
 @app.route("/")
 def index():
@@ -24,7 +24,7 @@ def doi_import(filled=None):
     doi = request.form.get("doi", "").strip()
     if request.method == "POST":
         try:
-            filled = import_doi_reference(doi).get_fields()
+            filled = import_doi_citation(doi).get_fields()
         except (ValueError, RuntimeError, UserInputError) as error:
             flash(str(error), "error")
     return render_template("new_citation.html", entry_types=entry_types, filled=filled, doi=doi)

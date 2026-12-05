@@ -65,7 +65,7 @@ class CitationValidator:
 
     def _validate_required_fields(self, form):
         for required_field in self._required_fields:
-            if required_field not in form:
+            if required_field not in form or len(form[required_field]) == 0:
                 raise UserInputError(f"Kenttä {required_field} on pakollinen.")
             validated_field = self._validate_field(required_field, form[required_field])
             self._validated_fields[required_field] = validated_field
