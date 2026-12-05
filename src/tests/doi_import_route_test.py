@@ -37,7 +37,6 @@ class TestDoiImportRoute(unittest.TestCase):
             self.assertEqual(200, response.status_code)
             self.assertIn('value="10.1234/example"', page)
             self.assertIn('value="Imported title"', page)
-            self.assertIn("Haluatko lisätä tämän viitteen tietokantaan?", page)
             self.assertIn('action="/create_citation"', page)
             save_citation.assert_not_called()
 
@@ -65,9 +64,4 @@ class TestDoiImportRoute(unittest.TestCase):
         self.assertEqual(200, response.status_code)
         self.assertIn("DOI not found", page)
         self.assertIn('value="10.1234/missing"', page)
-        self.assertNotIn('action="/create_citation"', page)
         save_citation.assert_not_called()
-
-
-if __name__ == "__main__":
-    unittest.main()

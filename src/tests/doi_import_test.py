@@ -111,7 +111,3 @@ class TestDoiImport(unittest.TestCase):
         citation = import_doi_reference("10.1234/example")
 
         self.assertEqual("", citation.get_fields()["number"])
-
-
-if __name__ == "__main__":
-    unittest.main()
