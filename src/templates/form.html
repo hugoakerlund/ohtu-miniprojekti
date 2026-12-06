@@ -80,6 +80,11 @@
     `<input class="input" id="organization" type="text" name="organization" value="{{ filled.organization }}" />`
   ]
 
+  const keyRow = [
+    `<label for="key">Avain:</label>`,
+    `<input class="input" id="key" type="text" name="key" value="{{ filled.key }}" />`
+  ]
+
   const form = {
     "article": [
       [
@@ -132,6 +137,19 @@
         publisherRow,
         noteRow,
         annoteRow
+      ]
+    ],
+    "misc": [
+      [
+        titleRow
+      ],
+      [
+        authorRow,
+        howpublishedRow,
+        monthRow,
+        yearRow,
+        noteRow,
+        keyRow
       ]
     ]
   }
