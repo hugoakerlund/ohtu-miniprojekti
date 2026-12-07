@@ -54,7 +54,8 @@ def seed_table_entry_types():
             "article",
             "book",
             "inproceedings",
-            "misc"
+            "misc",
+            "manual"
             ]
 
     for entry_type in entry_types:

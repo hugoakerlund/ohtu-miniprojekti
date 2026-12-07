@@ -22,7 +22,8 @@ class CitationValidator:
                 "address": self._validate_address,
                 "organization": self._validate_organization,
                 "publisher": self._validate_publisher,
-                "key": self._validate_key
+                "key": self._validate_key,
+                "edition": self._validate_edition
                 }
         self._field_length_limit = {
                 "author": 5000,
@@ -43,6 +44,7 @@ class CitationValidator:
                 "organization": 1000,
                 "publisher": 1000,
                 "key": 5000,
+                "edition": 100,
                 }
         self._required_fields = required_fields
         self._optional_fields = optional_fields
@@ -174,4 +176,7 @@ class CitationValidator:
         return self._validate_text(value)
 
     def _validate_key(self, value):
+        return self._validate_text(value)
+
+    def _validate_edition(self, value):
         return self._validate_text(value)

@@ -16,7 +16,8 @@ CROSSREF_ENTRY_TYPES = {
     "journal-article": "article",
     "book": "book",
     "proceedings-article": "inproceedings",
-    "misc": "misc"
+    "misc": "misc",
+    "manual": "manual"
 }
 
 def import_doi_citation(doi: str) -> Citation:
@@ -74,6 +75,7 @@ def _citation_from_record(record: dict[str, Any]) -> Citation:
             "organization": None,
             "publisher": _get_publisher,
             "key": _get_key,
+            "edition": _get_edition,
             }
 
     form = {field: getter(record) for field, getter in getters.items() if getter}
@@ -154,3 +156,6 @@ def _get_publisher(record):
 
 def _get_key(record):
     return record.get("key") or ""
+
+def _get_edition(record):
+    return record.get("edition") or ""
