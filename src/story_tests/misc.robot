@@ -23,11 +23,11 @@ Misc cannot be created without required fields
 
 Creating misc fails with incorrect fields
     Go To  ${NEW_CITATION_URL} 
-    Create Citaion Page Should Be Open
+    Create Citation Page Should Be Open
     Select Options By  id=entry-type  label  misc
     Set Title  test title
     Set Author  test author
-    Set Year  4444
+    Set Year  2099
     Click  button >> text=Luo viite
     Creation Should Fail With Message  Virheellinen julkaisuvuosi.
     Get Text  body  *=  misc
