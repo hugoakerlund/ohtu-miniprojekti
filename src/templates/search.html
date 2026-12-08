@@ -9,9 +9,27 @@ Viitteidenhallintajärjestelmä
 <script src="/static/table.js"></script>
 
 <form action="/search" method="get">
-  <label for="content">Hae:</label>
-  <input type="text" name="query">
+  <label for="query">Hae:</label>
+  <input id="query" type="text" name="query" value="{{ query or '' }}">
+  <button type="submit">Hae</button>
 </form>
+
+<h3>Tägit</h3>
+
+{% for tag in tags %}
+  <a href="{{ url_for('search', tag=tag) }}">
+    {{ tag }}
+  </a>
+{% else %}
+  <p>Ei tägejä.</p>
+{% endfor %}
+
+{% if selected_tag %}
+  <p>
+    Valittu tägi: {{ selected_tag }}
+    <a href="/search">Poista valinta</a>
+  </p>
+{% endif %}
 
 {% if citations %}
 
@@ -19,9 +37,9 @@ Viitteidenhallintajärjestelmä
 
 {% include "table.html" %}
 
-{% elif query %}
+{% elif query or selected_tag %}
 
-<p>Ei osumia hakusanalle "{{ query }}".</p>
+<p>Ei osumia hakusanalle "{{ query or selected_tag }}".</p>
 
 {% endif %}
 
