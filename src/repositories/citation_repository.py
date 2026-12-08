@@ -18,7 +18,9 @@ ALL_FIELDS = ["entry_type",
               "series",
               "address",
               "organization",
-              "publisher"]
+              "publisher",
+              "key",
+              "edition"]
 
 ALL_VALUES = [":" + field for field in ALL_FIELDS]
 ALL_FIELDS_STR = ",".join(ALL_FIELDS)

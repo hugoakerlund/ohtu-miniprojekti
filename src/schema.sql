@@ -23,5 +23,7 @@ CREATE TABLE citations (
   series TEXT,
   address TEXT,
   organization TEXT,
-  publisher TEXT
+  publisher TEXT,
+  key TEXT,
+  edition TEXT
 );

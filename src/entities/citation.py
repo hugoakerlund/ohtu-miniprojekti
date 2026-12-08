@@ -5,7 +5,9 @@ def create_citation_object(form):
     entry_types = {
             "article": Article,
             "book": Book,
-            "inproceedings": Inproceedings
+            "inproceedings": Inproceedings,
+            "misc": Misc,
+            "manual": Manual,
             }
     if not form["entry_type"] or not form["entry_type"] in entry_types:
         raise UserInputError("Virheellinen viitemerkintätyyppi.")
@@ -86,3 +88,17 @@ class Inproceedings(Citation):
                                  "pages", "month", "address", "organization",
                                  "publisher", "note", "annote"]
         self._entry_type = "inproceedings"
+
+class Misc(Citation):
+    def _set_fields(self):
+        self._required_fields = ["title"]
+        self._optional_fields = ["author", "howpublished", 
+                                 "month", "year", "note", "key"]
+        self._entry_type = "misc"
+
+class Manual(Citation):
+    def _set_fields(self):
+        self._required_fields = ["title", "year"]
+        self._optional_fields = ["author", "organization", "address", 
+                                 "edition", "month", "note"]
+        self._entry_type = "manual"

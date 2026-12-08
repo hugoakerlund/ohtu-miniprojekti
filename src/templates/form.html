@@ -80,6 +80,21 @@
     `<input class="input" id="organization" type="text" name="organization" value="{{ filled.organization }}" />`
   ]
 
+  const howpublishedRow = [
+    `<label for="howpublished">Miten julkaistu:</label>`,
+    `<input class="input" id="howpublished" type="text" name="howpublished" value="{{ filled.howpublished }}" />`
+  ]
+
+  const keyRow = [
+    `<label for="key">Avain:</label>`,
+    `<input class="input" id="key" type="text" name="key" value="{{ filled.key }}" />`
+  ]
+
+  const editionRow = [
+    `<label for="edition">Versio:</label>`,
+    `<input class="input" id="edition" type="text" name="edition" value="{{ filled.edition }}" />`
+  ]
+
   const form = {
     "article": [
       [
@@ -132,6 +147,33 @@
         publisherRow,
         noteRow,
         annoteRow
+      ]
+    ],
+    "misc": [
+      [
+        titleRow
+      ],
+      [
+        authorRow,
+        howpublishedRow,
+        monthRow,
+        yearRow,
+        noteRow,
+        keyRow
+      ]
+    ],
+    "manual": [
+      [
+        titleRow,
+        yearRow
+      ],
+      [
+        authorRow,
+        organizationRow,
+        addressRow,
+        editionRow,
+        monthRow,
+        noteRow
       ]
     ]
   }
