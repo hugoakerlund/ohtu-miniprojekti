@@ -15,7 +15,11 @@ Viite
   {% for key, attribute in citation.items() %}
     {% if attribute != "" and key != "id" and key != "entry_type" %}
     <tr>
-      <td class="label"><label for="{{ key }}">{{ key }}:</label></td>
+      <td class="label">
+        <label for="{{ key }}">
+          {{ "Tägit" if key == "tags" else key }}:
+        </label>
+      </td>
       <td class="control">{{ attribute }}</td>
     </tr>
     {% endif %}

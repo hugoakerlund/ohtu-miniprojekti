@@ -1,7 +1,7 @@
 from flask import redirect, render_template, request, jsonify, flash, send_file
 from db_helper import reset_db
 from repositories.citation_repository import get_citations, get_entry_types, \
-     create_citation, update_citation, delete_citation, find_citation, get_citation_by_id
+     create_citation, update_citation, delete_citation, find_citation, get_citation_by_id, get_tags
 from config import app, test_env, export_dir
 from util import UserInputError, get_citation_form
 from export import export_citations
@@ -32,14 +32,18 @@ def doi_import(filled=None):
 @app.route("/create_citation", methods=["POST"])
 def citation_creation():
     form = get_citation_form(request)
+    tags = request.form.get("tags", "")
     try:
         citation = create_citation_object(form)
-        create_citation(citation.get_fields())
+        create_citation(citation.get_fields(), tags)
         flash("Viite luotu.", "success")
         return redirect("/")
+
     except UserInputError as error:
         flash(str(error), "error")
         entry_types = get_entry_types()
+        form["tags"] = tags
+
         return render_template("new_citation.html", entry_types=entry_types, filled=form)
 
 # To use this route you have to know and use the citation's database id after citation/
@@ -80,15 +84,20 @@ def edit_deletion():
 def update_creation():
     form = get_citation_form(request)
     citation_id = request.form["citation_id"]
+    tags = request.form.get("tags", "")
+
     try:
         citation = create_citation_object(form)
-        update_citation(citation.get_fields(), citation_id)
+        update_citation(citation.get_fields(), citation_id, tags)
         flash("Viite muokattu.", "success")
         return redirect("/")
+
     except UserInputError as error:
         flash(str(error), "error")
         entry_types = get_entry_types()
-        return render_template("edit_citation.html", entry_types=entry_types, filled=form)
+        form["tags"] = tags
+
+        return render_template("edit_citation.html", entry_types=entry_types, filled=form, citation_id=citation_id)
 
 @app.route("/export_citations", methods=["POST"])
 def citation_export():
@@ -109,11 +118,14 @@ def citation_export():
 
 @app.route("/search")
 def search():
-    query = request.args.get("query", None)
+    query = request.args.get("query", "")
+    tag = request.args.get("tag")
     citations = []
-    if query:
-        citations = find_citation(query)
-    return render_template("search.html", query=query, citations=citations)
+
+    if query or tag:
+        citations = find_citation(query, tag)
+
+    return render_template("search.html", query=query, citations=citations, tags=get_tags(), selected_tag=tag)
 
 # testausta varten oleva reitti
 if test_env:
