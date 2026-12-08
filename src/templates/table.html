@@ -1,4 +1,4 @@
-<form method="post"">
+<form method="post">
 
   <table class="citation-table">
 
@@ -6,6 +6,7 @@
       <th>Otsikko</th>
       <th>Viitemerkintätyyppi</th>
       <th>Tekijä</th>
+      <th>Tägit</th>
       <th>Valitse</th>
     </tr>
 
@@ -14,6 +15,13 @@
       <td><a href ="/citation/{{ citation.id }}">{{ citation.title }}</a></td>
       <td>{{ citation.entry_type }}</td>
       <td>{{ citation.author }}</td>
+      <td>
+        {% if citation.tags %}
+          {% for tag in citation.tags.split(", ") %}
+            <a href="{{ url_for('search', tag=tag) }}">{{ tag }}</a>
+          {% endfor %}
+        {% endif %}
+      </td>
       <td>
         <input class="checkbox" type="checkbox" name="{{ citation.id }}" id="choose-button" onclick="updateButtons()">
       </td>

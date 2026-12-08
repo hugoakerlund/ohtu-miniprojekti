@@ -27,3 +27,14 @@ CREATE TABLE citations (
   key TEXT,
   edition TEXT
 );
+
+CREATE TABLE tags (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE citation_tags (
+  citation_id INTEGER NOT NULL REFERENCES citations(id) ON DELETE CASCADE,
+  tag_id INTEGER NOT NULL REFERENCES tags(id) ON DELETE CASCADE,
+  PRIMARY KEY (citation_id, tag_id)
+);

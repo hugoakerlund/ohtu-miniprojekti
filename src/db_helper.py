@@ -3,9 +3,11 @@ from sqlalchemy import text
 import os
 
 def reset_db():
-    print(f"Clearing contents from table citations")
-    sql = text(f"DELETE FROM citations")
+    print("Clearing citation and tag data")
+    sql = text("DELETE FROM citation_tags")
     db.session.execute(sql)
+    db.session.execute(text("DELETE FROM citations"))
+    db.session.execute(text("DELETE FROM tags"))
     db.session.commit()
 
 def tables():
