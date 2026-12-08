@@ -44,6 +44,8 @@ class TestDoiImport(unittest.TestCase):
             "publisher": "",
             "howpublished": "",
             "booktitle": "",
+            "key": "",
+            "edition": "",
             "entry_type": "article",
         }, citation.get_fields())
 
