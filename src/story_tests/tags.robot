@@ -85,4 +85,4 @@ Remove Its Tag
     Fill Text  id=tags  ${EMPTY}
 
 The Page Does Not Show The Writing Tag
-    Get Text  body  !*=  writing
+    Get Text  body  not contains  writing
