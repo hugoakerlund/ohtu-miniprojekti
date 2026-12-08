@@ -22,15 +22,15 @@ function showButtons(buttons) {
 }
 
 function updateButtons()  {
-  let checkedBoxes = document.getElementsByClassName("checkbox")
-  let buttons = document.getElementsByClassName("button")
+  let checkedBoxes = document.getElementsByClassName("checkbox");
+  let buttons = document.getElementsByClassName("button");
   for (let i = 0; i < checkedBoxes.length; ++i) {
     if (checkedBoxes[i].checked) {
-      showButtons(buttons)
+      showButtons(buttons);
       return;
     }
     else {
-      hideButtons(buttons)
+      hideButtons(buttons);
     }
   }
 }

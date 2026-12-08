@@ -97,7 +97,8 @@ def update_creation():
         entry_types = get_entry_types()
         form["tags"] = tags
 
-        return render_template("edit_citation.html", entry_types=entry_types, filled=form, citation_id=citation_id)
+        return render_template("edit_citation.html", entry_types=entry_types, \
+                               filled=form, citation_id=citation_id)
 
 @app.route("/export_citations", methods=["POST"])
 def citation_export():
@@ -125,7 +126,8 @@ def search():
     if query or tag:
         citations = find_citation(query, tag)
 
-    return render_template("search.html", query=query, citations=citations, tags=get_tags(), selected_tag=tag)
+    return render_template("search.html", query=query, citations=citations, \
+                           tags=get_tags(), selected_tag=tag)
 
 # testausta varten oleva reitti
 if test_env:
