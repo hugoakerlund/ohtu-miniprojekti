@@ -81,6 +81,27 @@ Vähemmän:
 - Copypastea koodissa
 
 Parannuskohteet:
-1. Kommitit järkevän kokoisia ja järkevää sisältöä.
-2. Ei tehdä isoja muutoksia 3 tuntia ennen palautusta.
-3. Harjoitetaan backlogin ylläpitoa.
+1. Kommitit järkevän kokoisia ja järkevää sisältöä. (toteutunut)
+2. Ei tehdä isoja muutoksia 3 tuntia ennen palautusta. (toteutunut)
+3. Harjoitetaan backlogin ylläpitoa. (toteutunut)
+
+## Sprintin 4. retrospektiivi
+(muistiinpanoja):
+
+Aloittaa:
+- Lopputoimenpiteet
+
+Lopettaa:
+- Lopettaa live tapaamiset.
+
+Jatkaa:
+- Backlogin siivoamista.
+
+Enemmän:
+- 
+
+Vähemmän: 
+- Sovelluksen muokkaamista.
+
+Parannuskohteet:
+Projektin päätteeksi päätimme, että uusia parannuskohteita ei tarvita.
