@@ -1,5 +1,7 @@
 # Viitteidenhallintajärjestelmä
 
+[Loppuraportti](./loppuraportti.md)
+
 [Pelisäännöt](./pelisaannot.md)
 
 [OKD klusteri](https://route-acual-ohjelmistotuotanto-lahiopetus-2026-13.ext.okd-cs-test-0.k8s.cs.helsinki.fi)
