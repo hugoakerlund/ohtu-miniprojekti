@@ -28,6 +28,13 @@ Muokkaa viite
 
   </table>
 
+  <div class="note-field">
+    <label for="note">Muistiinpano:</label> </br>
+    <textarea class="input" id="note" type="text" name="note" cols="30" rows="20" >
+    {{ filled.note }}
+    </textarea>
+  </div>
+
   <input type="hidden" name="citation_id" value="{{ citation_id }}">
   <input type="hidden" name="entry_type" id="form-entry-type"/>
   <button id="submit" type="submit">Tallenna</button>

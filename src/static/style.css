@@ -78,6 +78,29 @@ td,th {
   color: green;
 }
 
+.note-field {
+  font-weight: 600;
+  position: absolute;
+  left: 1500px;
+  top: 300px;
+}
+
+.note-field textarea {
+  resize: none;
+  font-weight: 600;
+  background-color: #000000;
+  color: white;
+  padding: 10px;
+  margin: auto;
+  border: dashed #880808 3px;
+  border-radius: 10px;
+}
+
+textarea:hover {
+  border: dashed #ffffff 3px;
+  border-radius: 10px;
+}
+
 .citation-table {
   max-width: 760;
   margin: 18px auto;
