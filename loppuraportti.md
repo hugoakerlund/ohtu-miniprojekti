@@ -10,6 +10,12 @@ OKD-klusterin kanssa oli ongelmia heti alussa, koska ryhmän projektia ei näkyn
 
 ## 2. sprintti
 
+Olisi voinut luulla että rajun alun jälkeen asiat muuttuisivat heti paremmaksi, mutta kuten vanha kansa sanoo "ongelma seuraa toista". Toisen sprintin alkua vaivasivat työnjako, githubin backlog-toiminnallisuuden käytön ongelmat ja ristiin menevät muokkaukset. Hetken aikaa tuntui siltä että lupaavasti alkanut huipputiimimme täynnä itseohjautuvia tiimipelaajia kaatuisi triviaaleihin seikkoihin. 
+Scrum Master astui kuitenkin kehiin ja kehitimme uudet, paremmat pelisäännöt työnjaon ja muokkauksien suhteen. Tässä vaiheessa kävi selväksi että olimme muun muuassa astuneet "ennenaikainen optimisointi"-ansaan, jossa uutta juuri lisättyä koodia ruvettiin muuttelemaan ja yhdistämään pohjakoodiin tavalla, joka sekoitti sen alkuperäisen kehittäjän pelikirjan ja jatkomuutokset, muutosten ainoana tuloksena ollen hieman vähemmän koodia toiminnan pysyessä samana. Yhteisistä käytänteistä sopimisen jälkeen ryhmähenkemme nousi taivaisiin (lol) ja tehtävien suhteen alkoi muodostua orgaanista, itseohjattua erikoistumista. Jokaisen muokkaajan ei esimerkiksi tarvinnut enää huolehtia OKD-asioista ja reposition omistaja otti vastuun repositioon ja sen actioneihin liittyvistä säädöistä. Githubin backlog-toiminnallisuus saatiin kuntoon ja tavat lisätä taskeja, subtaskeja ja "assigneet" jokaiselle tehtävälle tulivat myös selväksi.
+Kaikki sprinttiin otetut toiminnallisuudet saatiin valmiiksi hyvässä ajassa. "Viime tingassa on ok" ajattelumalli alkoi kuitenkin nostaa rumaa päätään. 
+
+Varsinaisena ongelmana nousi esiin branchien käyttämättömyys ja jatkuva virta pikkucommiteja, joista osa vielä rikkoi testit ja vaati korjauscommitin. Lisäsimme uuden toiminnallisuuden lisäämisen branchehin ennen mergerämistä sprint taskeihin. Samoin tehtiin robustimmalle CI-käytännölle. Uudet toimintasäännöt ja työnjako vietiin kolmossprinttiin. Ryntäsimme optimistisena tuulispäänä kohti kolmossprinttiä.
+
 ## 3. sprintti
 
 ## 4. sprintti
@@ -24,19 +30,22 @@ OKD-klusterin kanssa oli ongelmia heti alussa, koska ryhmän projektia ei näkyn
 - Asiakastapaamiset
 - Jatkuva integraatio
 - Työnjako
+- psykologinen turvallisuus
 
 
 
 ## Mitä pitäisi parantaa seuraavaa kertaa varten
 
 - Varmistaa, että ryhmien projektit näkyvät klusterilla
-
+- Enemmän keskustelua, olisi mukava käydä bissellä jonkun kanssa työn ulkopuolella, ainakin tällä lisenssillä
+- Enemmän kommentointia koodiin
 
 
 ## Mitä asioita opittiin
 
 - Github-projektien käyttäminen
 - Jatkuva integraatio
+- lisää Robot-testeistä
 - Miten scrum toimii käytännössä
 
 
@@ -44,15 +53,14 @@ OKD-klusterin kanssa oli ongelmia heti alussa, koska ryhmän projektia ei näkyn
 ## Mitä asioita oltaisiin haluttu oppia
 
 - Uusia toteutusteknologioita - Flask oli jo ennestään tuttu
-
+- kaupallisen ohjelmoinnin toimintamalleista
 
 
 
 ## Mikä tuntui turhalta
 
 - Loppuraportin kirjoittaminen
-
-
+- samojen asioiden tarpeeton toisto toimintamalleissa
 
 ### Projektiin osallistujat:
 
