@@ -34,7 +34,7 @@ Loppudemo sujui hyvin. Ehdimme esitellä kaikki sovelluksen tärkeimmät toiminn
 - Asiakastapaamiset
 - Jatkuva integraatio
 - Työnjako
-- psykologinen turvallisuus
+- Psykologinen turvallisuus
 
 
 
@@ -49,7 +49,7 @@ Loppudemo sujui hyvin. Ehdimme esitellä kaikki sovelluksen tärkeimmät toiminn
 
 - Github-projektien käyttäminen
 - Jatkuva integraatio
-- lisää Robot-testeistä
+- Lisää Robot-testeistä
 - Miten scrum toimii käytännössä
 
 
@@ -57,14 +57,14 @@ Loppudemo sujui hyvin. Ehdimme esitellä kaikki sovelluksen tärkeimmät toiminn
 ## Mitä asioita oltaisiin haluttu oppia
 
 - Uusia toteutusteknologioita - Flask oli jo ennestään tuttu
-- kaupallisen ohjelmoinnin toimintamalleista
+- Kaupallisen ohjelmoinnin toimintamalleista
 
 
 
 ## Mikä tuntui turhalta
 
 - Loppuraportin kirjoittaminen
-- samojen asioiden tarpeeton toisto toimintamalleissa
+- Samojen asioiden tarpeeton toisto toimintamalleissa
 
 ### Projektiin osallistujat:
 
