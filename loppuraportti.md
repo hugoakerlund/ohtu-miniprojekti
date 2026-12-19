@@ -10,19 +10,19 @@ OKD-klusterin kanssa oli ongelmia heti alussa, koska ryhmän projektia ei näkyn
 
 ## 2. sprintti
 
-Olisi voinut luulla että rajun alun jälkeen asiat muuttuisivat heti paremmaksi, mutta kuten vanha kansa sanoo "ongelma seuraa toista". Toisen sprintin alkua vaivasivat työnjako, githubin backlog-toiminnallisuuden käytön ongelmat ja ristiin menevät muokkaukset. Hetken aikaa tuntui siltä että lupaavasti alkanut huipputiimimme täynnä itseohjautuvia tiimipelaajia kaatuisi triviaaleihin seikkoihin. 
+Olisi voinut luulla että rajun alun jälkeen asiat muuttuisivat heti paremmaksi, mutta kuten vanha kansa sanoo "ongelma seuraa toista". Toisen sprintin alkua vaivasivat työnjako, githubin backlog-toiminnallisuuden käytön ongelmat ja ristiin menevät muokkaukset. Hetken aikaa tuntui siltä että lupaavasti alkanut huipputiimimme täynnä itseohjautuvia tiimipelaajia kaatuisi triviaaleihin seikkoihin.
 Scrum Master astui kuitenkin kehiin ja kehitimme uudet, paremmat pelisäännöt työnjaon ja muokkauksien suhteen. Tässä vaiheessa kävi selväksi, että olimme muun muuassa astuneet "ennenaikainen optimisointi" -ansaan, jossa uutta juuri lisättyä koodia ruvettiin muuttelemaan ja yhdistämään pohjakoodiin tavalla, joka sekoitti sen alkuperäisen kehittäjän pelikirjan ja jatkomuutokset, muutosten ainoana tuloksena ollen hieman vähemmän koodia toiminnan pysyessä samana. Yhteisistä käytänteistä sopimisen jälkeen ryhmähenkemme nousi taivaisiin (lol) ja tehtävien suhteen alkoi muodostua orgaanista, itseohjattua erikoistumista. Jokaisen muokkaajan ei esimerkiksi tarvinnut enää huolehtia OKD-asioista ja reposition omistaja otti vastuun repositioon ja sen actioneihin liittyvistä säädöistä. Githubin backlog-toiminnallisuus saatiin kuntoon ja tavat lisätä taskeja, subtaskeja ja "assigneet" jokaiselle tehtävälle tulivat myös selväksi.
-Kaikki sprinttiin otetut toiminnallisuudet saatiin valmiiksi hyvässä ajassa. "Viime tingassa on ok" ajattelumalli alkoi kuitenkin nostaa rumaa päätään. 
+Kaikki sprinttiin otetut toiminnallisuudet saatiin valmiiksi hyvässä ajassa. "Viime tingassa on ok" ajattelumalli alkoi kuitenkin nostaa rumaa päätään.
 
 Varsinaisena ongelmana nousi esiin branchien käyttämättömyys ja jatkuva virta pikkucommiteja, joista osa vielä rikkoi testit ja vaati korjauscommitin. Lisäsimme uuden toiminnallisuuden lisäämisen branchehin ennen mergerämistä sprint taskeihin. Samoin tehtiin robustimmalle CI-käytännölle. Uudet toimintasäännöt ja työnjako vietiin kolmossprinttiin. Ryntäsimme optimistisena tuulispäänä kohti kolmossprinttiä.
 
 ## 3. sprintti
 
-Kolmas sprintti vaikuitti ensimmäisletä sprintiltä, jossa ryhmän työskentely rupesi sujumaan sulavasti. Tiesimme jo asiakastapaamisen jälkeen, miten lähdetään toimimaan seruaavan viikon ajan. Projektin edistämisestä rupesi muodostumaan omanlainen rutiini, joka koostui viikottaisista tapaamisista, jotka olivat kolmanteen sprinttiin menneessä löytäneet oman tasapainonsa, sekä yhteisymmärryksestä siitä, miten me oikein tätä projektia edistetään.
+Kolmas sprintti vaikuitti ensimmäiseltä sprintiltä, jossa ryhmän työskentely rupesi sujumaan sulavasti. Tiesimme jo asiakastapaamisen jälkeen, miten lähdetään toimimaan seuraavan viikon ajan. Projektin edistämisestä rupesi muodostumaan omanlainen rutiini, joka koostui viikottaisista tapaamisista, jotka olivat kolmanteen sprinttiin menneessä löytäneet oman tasapainonsa, sekä yhteisymmärryksestä siitä, miten me oikein tätä projektia edistetään.
 
-Kolmannessa sprintissä sovellukseen lisäättiin yksi tärkeimmistä toiminnallisuuksista. BibTeX tiedoston muodostaminen lähteineen ja useampi pienenmuotoinen korjaus ja muutos rupesi selventämään sovelluksen toimintalogiikkaa. Vaikka lisättävää oli vielä ja pieniä korjauksia saatiin thedä ihan loppupalautukseen asti oli sovelluksessa kaikki vaadittava toiminnallisuus ainakin alkeellisessa muodossa toteutettu tässä vaiheessa. Tässä sprintissä saatiinkin aikaan enemmän kuin mitä oltiin alkuperäisesti suunniteltu. Tämäkin puhuu sen puolesta, että vasta kolmannen sprintin aikana rupesivat astiat sujumaan.
+Kolmannessa sprintissä sovellukseen lisäättiin yksi tärkeimmistä toiminnallisuuksista. BibTeX tiedoston muodostaminen lähteineen ja useampi pienenmuotoinen korjaus ja muutos rupesi selventämään sovelluksen toimintalogiikkaa. Vaikka lisättävää oli vielä ja pieniä korjauksia saatiin tehdä ihan loppupalautukseen asti oli sovelluksessa kaikki vaadittava toiminnallisuus ainakin alkeellisessa muodossa toteutettu tässä vaiheessa. Tässä sprintissä saatiinkin aikaan enemmän kuin mitä oltiin alkuperäisesti suunniteltu. Tämäkin puhuu sen puolesta, että vasta kolmannen sprintin aikana rupesivat asiat sujumaan.
 
-Kolmannen sprintin aikana kohtasimme vielä kuitenkin merkittäviä haasteita. Backolign hallinnointi ja ylläpito tuntui olevan hankalaa koko miniprojektin ajan ja näin myös kolmannessa sprintissä. Vaikka tämä käytäntö rupesi sujumaan paremmin jouduimme silti vielä siistimään backlogeja ennen asiakastapaamista ryhmämme kesken. Meille jäin epäselväksi, miten backlogin ylläpitäminen voi olla näin vaikeaa. Tämä ei merkittävästi haitannut työntekoa, opimme kommunikoimaan aktiivisemmin discotdin välityksellä, lähinnä backlogi jäi aina tarkitsettavaksi ja päivitettäväksi sprintin lopuksi. Tässäv aiheessa meillä olikuitenkin selvä suunta ja näkemys siitä, miten projekti saatetaan päätökseen.
+Kolmannen sprintin aikana kohtasimme vielä kuitenkin merkittäviä haasteita. Backlogin hallinnointi ja ylläpito tuntui olevan hankalaa koko miniprojektin ajan ja näin myös kolmannessa sprintissä. Vaikka tämä käytäntö rupesi sujumaan paremmin jouduimme silti vielä siistimään backlogeja ennen asiakastapaamista ryhmämme kesken. Meille jäi epäselväksi, miten backlogin ylläpitäminen voi olla näin vaikeaa. Tämä ei merkittävästi haitannut työntekoa, opimme kommunikoimaan aktiivisemmin discordin välityksellä, lähinnä backlogi jäi aina tarkistettavaksi ja päivitettäväksi sprintin lopuksi. Tässä vaiheessa meillä oli kuitenkin selvä suunta ja näkemys siitä, miten projekti saatetaan päätökseen.
 
 ## 4. sprintti
 
@@ -49,7 +49,7 @@ Loppudemo sujui hyvin. Ehdimme esitellä kaikki sovelluksen tärkeimmät toiminn
 - Varmistaa, että ryhmien projektit näkyvät klusterilla
 - Enemmän keskustelua, olisi mukava käydä bissellä jonkun kanssa työn ulkopuolella, ainakin tällä lisenssillä
 - Enemmän kommentointia koodiin
-- tekoälyn käyttöön liittyvää keskustelua
+- Tekoälyn käyttöön liittyvää keskustelua
 
 
 ## Mitä asioita opittiin
@@ -72,7 +72,7 @@ Loppudemo sujui hyvin. Ehdimme esitellä kaikki sovelluksen tärkeimmät toiminn
 
 - Loppuraportin kirjoittaminen
 - Samojen asioiden tarpeeton toisto toimintamalleissa
-- kurssin työmäärä
+- Kurssin työmäärä
 
 ### Projektiin osallistujat:
 
