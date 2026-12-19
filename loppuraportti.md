@@ -49,6 +49,7 @@ Loppudemo sujui hyvin. Ehdimme esitellä kaikki sovelluksen tärkeimmät toiminn
 - Varmistaa, että ryhmien projektit näkyvät klusterilla
 - Enemmän keskustelua, olisi mukava käydä bissellä jonkun kanssa työn ulkopuolella, ainakin tällä lisenssillä
 - Enemmän kommentointia koodiin
+- tekoälyn käyttöön liittyvää keskustelua
 
 
 ## Mitä asioita opittiin
@@ -71,6 +72,7 @@ Loppudemo sujui hyvin. Ehdimme esitellä kaikki sovelluksen tärkeimmät toiminn
 
 - Loppuraportin kirjoittaminen
 - Samojen asioiden tarpeeton toisto toimintamalleissa
+- kurssin työmäärä
 
 ### Projektiin osallistujat:
 
