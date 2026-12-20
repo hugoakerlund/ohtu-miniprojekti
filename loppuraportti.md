@@ -36,43 +36,33 @@ Loppudemo sujui hyvin. Ehdimme esitellä kaikki sovelluksen tärkeimmät toiminn
 
 ## Mikä sujui projektissa hyvin
 
-- Loppudemo
-- Asiakastapaamiset
-- Jatkuva integraatio
-- Työnjako
-- Psykologinen turvallisuus
+Mielestämme projektissa sujuivat hyvin loppudemo ja asiakastapaamiset. Projekti eteni hyvässä tahdissa jatkuvan integraation ja hyvän työnjaon avulla. Ryhmän sisäinen kommunikaatio kehittyi selvästi projektin edetessä. Retrospektiivien avulla tunnistettiin erittäin hyvin toimintatapoihin liittyviä ongelmia, jotka saatiin korjattua seuraavaan sprinttiin mennessä. Ilmapiiri ryhmässä oli myös suurimmaksi osaksi psykologisesti turvallinen, joten kaikki ryhmäläiset pystyivät esittämään omia ideoitaan ilman ongelmia.
 
 
 
 ## Mitä pitäisi parantaa seuraavaa kertaa varten
 
-- Varmistaa, että ryhmien projektit näkyvät klusterilla
-- Enemmän keskustelua, olisi mukava käydä bissellä jonkun kanssa työn ulkopuolella, ainakin tällä lisenssillä
-- Enemmän kommentointia koodiin
-- Tekoälyn käyttöön liittyvää keskustelua
+Seuraavalla kerralla koodissa voisi olla enemmän kommentteja sen ymmärrettävyyden helpottamiseksi. Ryhmän sisällä voitaisiin myös keskustella enemmän tekoälyn käytöstä projektissa ja viettää aikaa yhdessä työajan ulkopuolella, jotta ryhmäläiset tutustuisivat paremmin toisiinsa. Myös klusteria olisi hyvä tarkistaa säännöllisesti, jotta voitaisiin varmistaa, että siellä pyörii aina oikea versio sovelluksesta. Olisi hyvä, jos koodiin tehtäisiin vähemmän viime hetken muutoksia, jotka voivat mahdollisesti rikkoa koko sovelluksen. Vaikka haarojen käyttö parani merkittävästi kohti projektin loppua, siinä on vielä kehitettävää. Työntekoa helpottaisi myös se, jos backlog olisi projektin alusta asti hyvässä kunnossa.
+
 
 
 ## Mitä asioita opittiin
 
-- Github-projektien käyttäminen
-- Jatkuva integraatio
-- Lisää Robot-testeistä
-- Miten scrum toimii käytännössä
+Projektin aikana opittiin käyttämään monia GitHubin eri ominaisuuksia, kuten ylläpitämään product backlogia GitHub Projectsissa. Opimme myös, kuinka tärkeä osa ohjelmistokehitystä jatkuva integraatio on ja miten sitä tulisi käyttää. Uusien Robot-testien luominen helpottui projektin edetessä, koska tiesimme jo, miten niitä tulisi toteuttaa. Haarojen hyödyntäminen oli projektissa hyvin tärkeää, samoin järkevät commitit ja yhteisen koodipohjan kehittäminen. Projekti auttoi myös ymmärtämään, miten Scrum ja sen toimintamallit toimivat käytännössä.
 
 
 
 ## Mitä asioita oltaisiin haluttu oppia
 
-- Uusia toteutusteknologioita - Flask oli jo ennestään tuttu
-- Kaupallisen ohjelmoinnin toimintamalleista
+Projektin aikana olisimme halunneet oppia enemmän uusista toteutusteknologioista, sillä Flask oli jo ennestään tuttu muilta kursseilta. Olisi ollut myös erittäin kiinnostavaa oppia lisää kaupallisessa ohjelmistokehityksessä käytettävistä toimintamalleista ja käytännöistä. Tekoälyn käyttö tämäntyyppisissä projekteissa olisi myös ollut ajankohtainen ja kiinnostava aihe, jota olisi voinut opettaa enemmän.
 
 
 
 ## Mikä tuntui turhalta
 
-- Loppuraportin kirjoittaminen
-- Samojen asioiden tarpeeton toisto toimintamalleissa
-- Kurssin työmäärä
+Projektissa turhalta tuntui osittain loppuraportin kirjoittaminen ja samojen asioiden tarpeeton toistaminen eri toimintamalleissa. Myös kurssin työmäärä tuntui ajoittain suurelta suhteessa siitä saatavaan oppimishyötyyn. Sovelluksen ennenaikainen optimointi oli myös välillä turhaa, sillä se ei tuonut lopulta kovin paljon lisäarvoa sovellukseen.
+
+
 
 ### Projektiin osallistujat:
 
